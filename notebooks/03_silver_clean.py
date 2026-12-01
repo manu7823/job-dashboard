@@ -424,6 +424,15 @@ s = (b
 
     .withColumn("salary_min", col_or_null(b, "salary_min", "double"))
     .withColumn("salary_max", col_or_null(b, "salary_max", "double"))
+    # Adzuna salaries should be yearly, but some look hourly, monthly or
+    # simply wrong. Clear both values and keep the job: a bad salary
+    # says nothing about the job itself. Bronze keeps the originals.
+    .withColumn("salary_cleared", F.coalesce(
+        ~F.col("salary_min").between(12000, 400000), F.lit(False)))
+    .withColumn("salary_min",
+                F.when(~F.col("salary_cleared"), F.col("salary_min")))
+    .withColumn("salary_max",
+                F.when(~F.col("salary_cleared"), F.col("salary_max")))
     .withColumn("salary_is_predicted",
                 col_or_null(b, "salary_is_predicted") == "1")
     .withColumn("contract_type", col_or_null(b, "contract_type"))
@@ -520,13 +529,14 @@ RULES = {
         "AND created_date <= current_date()",
     "age_non_negative":
         "age_days >= 0",
-    "salary_sane":
-        "salary_min IS NULL "
-        "OR (salary_min BETWEEN 12000 AND 400000)",
     "salary_ordered":
         "salary_max IS NULL OR salary_min IS NULL "
         "OR salary_max >= salary_min",
 }
+
+n_cleared = s.filter("salary_cleared").count()
+print(f"implausible salary cleared, job kept for the other checks: "
+      f"{n_cleared:,} search results")
 
 for name, rule in RULES.items():
     n = s.filter(f"NOT ({rule})").count()

@@ -2327,7 +2327,7 @@ get("history").then(h => {
     if (!el) return;
 
     const cards = [
-      ["Records rejected",
+      ["Unique jobs rejected (all search results)",
        m.quarantine_rate != null
          ? (100 * m.quarantine_rate).toFixed(1) + "%"
          : (m.quarantined != null ? m.quarantined : "-")],

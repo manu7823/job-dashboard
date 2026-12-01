@@ -148,9 +148,10 @@ display(spark.table("jobs.marketing_silver.postings")
 
 summary = spark.table(f"{GOLD}.market_summary").first().asDict()
 sil = spark.table(f"{CAT}.marketing_silver.postings")
-qua = spark.table(f"{CAT}.marketing_silver.quarantine")
+# counted once per job, by the quality check in 05
+quality = spark.table(f"{GOLD}.quality_summary").first()
 
-n_clean, n_quar = sil.count(), qua.count()
+n_clean = sil.count()
 
 meta = {
     "updated":            STAMP,
@@ -159,8 +160,8 @@ meta = {
     "avg_age_days":       float(summary["avg_age_days"]),
     "median_age_days":    float(summary["median_age_days"]),
     "pct_over_60d":       float(summary["pct_over_60d"]),
-    "quarantined":        n_quar,
-    "quarantine_rate":    round(n_quar / (n_clean + n_quar), 4),
+    "quarantined":        int(quality.rejected_jobs),
+    "quarantine_rate":    round(float(quality.rejected_rate), 4),
     # rows in postings.json. Lower than live_postings by however many
     # the aggregator gave us without a redirect_url.
     "postings_published": len(postings),

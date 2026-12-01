@@ -523,8 +523,38 @@ print(spark.table(f"{GOLD}.postings_registry").count(), "in registry,",
 n = p.count()
 assert n > 500, f"only {n} postings, refusing to publish"
 
-q = spark.table(f"{SILVER}.quarantine").count()
-assert q / (n + q) < 0.10, f"quarantine rate {q/(n+q):.1%} too high"
+# Count each job once on both sides. Quarantine holds every search
+# result, with duplicates and unrelated jobs, so compare it with all
+# accepted jobs (published and excluded), not just the published ones.
+# A job counts as accepted if any copy of it passed. 06 publishes this
+# same table.
+spark.sql(f"""
+CREATE OR REPLACE TABLE {GOLD}.quality_summary AS
+WITH accepted AS (
+  SELECT posting_id FROM {SILVER}.postings
+  UNION
+  SELECT posting_id FROM {SILVER}.excluded
+),
+rejected AS (
+  SELECT posting_id FROM {SILVER}.quarantine
+  EXCEPT
+  SELECT posting_id FROM accepted
+),
+counts AS (
+  SELECT (SELECT COUNT(*) FROM accepted) AS accepted_jobs,
+         (SELECT COUNT(*) FROM rejected) AS rejected_jobs
+)
+SELECT accepted_jobs, rejected_jobs,
+       CAST(rejected_jobs AS DOUBLE)
+         / (accepted_jobs + rejected_jobs) AS rejected_rate
+FROM counts
+""")
+
+quality = spark.table(f"{GOLD}.quality_summary").first()
+q, q_rate = quality.rejected_jobs, quality.rejected_rate
+print(f"quality: {quality.accepted_jobs:,} jobs accepted, "
+      f"{q:,} rejected ({q_rate:.1%})")
+assert q_rate < 0.10, f"quarantine rate {q_rate:.1%} too high"
 
 
 age_max = p.agg(F.max("age_days")).first()[0]
@@ -532,7 +562,7 @@ assert age_max <= 365, (
     f"oldest posting is {age_max} days. 03_silver_clean caps this at "
     f"365; re-run it before publishing.")
 
-print(f"validation passed: {n:,} postings, {q:,} quarantined, "
+print(f"validation passed: {n:,} postings, {q:,} rejected, "
       f"oldest {age_max} d")
 
 # COMMAND ----------

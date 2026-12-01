@@ -10,9 +10,9 @@
 # COMMAND ----------
 
 CAT    = "jobs"
-BRONZE = f"{CAT}.bronze"
-VOL    = f"/Volumes/{CAT}/bronze/raw"
-CHK    = f"/Volumes/{CAT}/bronze/checkpoints"
+BRONZE = f"{CAT}.marketing_bronze"
+VOL    = f"/Volumes/{CAT}/marketing_bronze/raw"
+CHK    = f"/Volumes/{CAT}/marketing_bronze/checkpoints"
 
 from pyspark.sql import functions as F
 

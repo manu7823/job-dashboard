@@ -2,6 +2,7 @@
 .env
 *.key
 adzuna.json
+github.json
 .databrickscfg
 
 # python

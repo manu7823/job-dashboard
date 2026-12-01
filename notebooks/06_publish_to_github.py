@@ -6,9 +6,9 @@
 # COMMAND ----------
 
 CAT  = "jobs"
-GOLD = f"{CAT}.gold"
+GOLD = f"{CAT}.marketing_gold"
 
-REPO = "Chrisinho8/german-data-job-market"    
+# The repo to publish to comes from github.json, read below.
 
 # COMMAND ----------
 
@@ -93,10 +93,9 @@ EXPORTS = [
     (f"{GOLD}.history", "history", 500000),
     (f"{GOLD}.city_role_breakdown", "city_role_breakdown", 20000),
     (f"{GOLD}.skill_by_role", "skill_by_role", 2000),
-    # the AI split, added when ai / ml became seven families and
-    # narrowed to six when the vague one stopped being published
-    (f"{GOLD}.ai_breakdown", "ai_breakdown", 20),
-    (f"{GOLD}.ai_skill_by_family", "ai_skill_by_family", 3000),
+    # the brand split
+    (f"{GOLD}.brand_breakdown", "brand_breakdown", 20),
+    (f"{GOLD}.brand_skill_by_family", "brand_skill_by_family", 3000),
     # per-day new postings from the insert-only registry (8b in 05)
     (f"{GOLD}.new_postings_daily", "new_postings_daily", 200000),
 ]
@@ -130,10 +129,10 @@ commit_json("docs/data/postings.json", postings,
 
 from pyspark.sql import functions as F
 
-display(spark.table("jobs.silver.postings")
+display(spark.table("jobs.marketing_silver.postings")
     .groupBy("country").count())
 
-display(spark.table("jobs.silver.postings")
+display(spark.table("jobs.marketing_silver.postings")
     .filter("country IN ('at','ch')")
     .groupBy("country", "city", "role_family").count()
     .orderBy(F.desc("count")).limit(20))
@@ -148,8 +147,8 @@ display(spark.table("jobs.silver.postings")
 # COMMAND ----------
 
 summary = spark.table(f"{GOLD}.market_summary").first().asDict()
-sil = spark.table(f"{CAT}.silver.postings")
-qua = spark.table(f"{CAT}.silver.quarantine")
+sil = spark.table(f"{CAT}.marketing_silver.postings")
+qua = spark.table(f"{CAT}.marketing_silver.quarantine")
 
 n_clean, n_quar = sil.count(), qua.count()
 

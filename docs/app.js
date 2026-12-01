@@ -5,9 +5,7 @@ const CORAL = "#E56743", CLAY = "#D07B55", SAGE = "#6FA37F",
       PLUM  = "#9C6B9E", STEEL = "#5C87A8", MOSS = "#5F977F",
       SAND  = "#CBA55F";
 
-/* Splitting AI into families took the role count from 10 to 15, so a
-   10-colour cycle would have repeated. Six more, chosen to stay
-   distinguishable in the same muted range.                         */
+/* More colours, so 15 roles do not repeat one. */
 const ROSE = "#BE5B7E", INDIGO = "#6A6DB0", OLIVE = "#93A04B",
       OCEAN = "#3E7E96", STONE = "#8A857C", RUST  = "#A55A33";
 
@@ -15,102 +13,101 @@ const CATS = [CORAL, STEEL, SAGE, AMBER, PLUM, TEAL,
               CLAY, SAND, MOSS, DEEP,
               ROSE, INDIGO, OLIVE, OCEAN, STONE, RUST];
 
-/* Fixed colour per role, so a role keeps its colour across
-   every chart on the page even when the sort order differs. The AI
-   families share the warm end of the palette and the data families
-   the cool end, which makes the AI block readable as a block.     */
+/* Fixed colour per role, so a role keeps its colour in every chart.
+   Brand roles take the warm colours, wider marketing the cool ones. */
 const ROLE_COLOUR = {
-  "ai engineer":   CORAL,  "genai / llm":   DEEP,
-  "ml engineer":   CLAY,   "mlops":         RUST,
-  "ai consultant": AMBER,  "ai research":   SAND,
-  "ai / ml":       CORAL,          /* pre-split snapshots */
+  "brand management":     CORAL,  "brand marketing":      AMBER,
+  "brand strategy":       DEEP,   "brand communications": CLAY,
 
-  "data engineer":      STEEL,  "data analyst":    SAGE,
-  "data scientist":     TEAL,   "data architect":  INDIGO,
-  "analytics engineer": MOSS,   "dwh / etl":       OCEAN,
-  "data governance":    PLUM,   "data consultant": OLIVE,
-  "bi developer":       ROSE
+  "marketing management":  STEEL,  "product marketing":   SAGE,
+  "trade marketing":       TEAL,   "performance marketing": INDIGO,
+  "digital marketing":     MOSS,   "content / seo":       OCEAN,
+  "social media":          PLUM,   "crm / email":         OLIVE,
+  "communications / pr":   ROSE,   "event marketing":     STONE,
+  "employer branding":     SLATE
 };
 
 /* falls back to the cycle for any family the map has not seen */
 const rcol = (rf, i) =>
   ROLE_COLOUR[String(rf).toLowerCase()] || CATS[i % CATS.length];
 
-/* The six published AI families, plus two names that only appear in
-   older data/ snapshots: "ai / ml" from before the split, and
-   "ai (other)" from the window when the vague bucket was still
-   published. Both are kept so an old snapshot still totals correctly.
-   Anything asking "how much of this is AI" must sum this set, never
-   test one string.                                                */
-const AI_SET = new Set([
-  "ai engineer", "genai / llm", "ml engineer", "mlops",
-  "ai consultant", "ai research",
-  "ai / ml", "ai (other)"        /* legacy snapshots only */
+/* Must match BRAND_FAMILIES in notebooks/03_silver_clean.py. Employer
+   branding is HR work, so it is deliberately not in this set. */
+const BRAND_SET = new Set([
+  "brand management", "brand marketing",
+  "brand strategy", "brand communications"
 ]);
-const isAI = rf => AI_SET.has(String(rf).toLowerCase());
+const isBrand = rf => BRAND_SET.has(String(rf).toLowerCase());
 
-/* Families the pipeline no longer publishes. A current data/ refresh
-   contains none of these; they are filtered out rather than trusted to
-   be absent, so an old JSON file cannot resurrect a chart series the
-   surrounding copy no longer explains.                             */
-const RETIRED = new Set(["ai (other)", "ai / ml"]);
-const isLive  = rf => !RETIRED.has(String(rf).toLowerCase());
+/* Only families this tracker publishes. Anything else, such as an old
+   data/AI export, is ignored. */
+const isLive  = rf =>
+  Object.hasOwn(ROLE_COLOUR, String(rf).toLowerCase());
 const live    = rows => rows.filter(r => isLive(r.role_family));
 
 /* Tool categories are published as snake_case identifiers. Rewrite
    them for display only; the pipeline values must not change.     */
 const SKILL_CAT_LABEL = {
-  ml_framework: "ML frameworks",
-  mlops:        "MLOps",
-  genai:        "Generative AI",
-  nlp_cv:       "NLP / computer vision",
-  language:     "Languages",
-  processing:   "Processing",
-  streaming:    "Streaming",
-  warehouse:    "Warehouse",
-  orchestr:     "Orchestration",
-  transform:    "Transformation",
-  database:     "Databases",
-  cloud:        "Cloud",
-  devops:       "DevOps",
-  bi:           "BI",
-  platform:     "Platform",
-  enterprise:   "Enterprise",
-  practice:     "Practices",
-  legacy:       "Legacy"
+  brand: "Brand", strategy: "Strategy and research",
+  channel: "Channels", tool: "Tools", ai: "AI"
 };
 const scat = c => SKILL_CAT_LABEL[c] || String(c).replace(/_/g, " ");
 
-/* Skills are published as dictionary keys ("ai_agents", "powerbi").
+/* Skills are published as dictionary keys ("brand_strategy", "google_ads").
    Display names only; filters and searches keep the keys.          */
 const SKILL_LABEL = {
-  ai_agents: "AI agents", ai_eval: "AI evaluation", airflow: "Airflow",
-  aws: "AWS", azure: "Azure", azureml: "Azure ML", bigquery: "BigQuery",
-  cicd: "CI/CD", cv: "Computer vision", databricks: "Databricks",
-  datawarehouse: "Data warehousing", dbt: "dbt",
-  deeplearning: "Deep learning", docker: "Docker",
-  elastic: "Elasticsearch", etl: "ETL", excel: "Excel",
-  featurestore: "Feature stores", finetuning: "Fine-tuning",
-  flink: "Flink", gcp: "Google Cloud", genai: "GenAI", git: "Git",
-  hadoop: "Hadoop", java: "Java", javascript: "JavaScript", jax: "JAX",
-  kafka: "Kafka", kubernetes: "Kubernetes", langchain: "LangChain",
-  llm: "LLMs", looker: "Looker", mssql: "SQL Server", mysql: "MySQL",
-  nlp: "NLP", openai_api: "OpenAI API", oracle: "Oracle", php: "PHP",
-  postgres: "PostgreSQL", powerbi: "Power BI",
-  prompting: "Prompt engineering", python: "Python", pytorch: "PyTorch",
-  qlik: "Qlik", r_lang: "R", rag: "RAG", redshift: "Redshift",
-  sagemaker: "SageMaker", sap: "SAP", sklearn: "scikit-learn",
-  snowflake: "Snowflake", spark: "Spark", sql: "SQL", ssis: "SSIS",
-  synapse: "Synapse", tableau: "Tableau", tensorflow: "TensorFlow",
-  terraform: "Terraform", vectordb: "Vector databases",
-  vertexai: "Vertex AI", mlflow: "MLflow", bentoml: "BentoML",
-  keras: "Keras", wandb: "Weights & Biases", kubeflow: "Kubeflow"
+  brand_strategy: "Brand strategy",
+  brand_management: "Brand management",
+  brand_positioning: "Brand positioning",
+  brand_identity: "Brand identity",
+  brand_awareness: "Brand awareness",
+  brand_activation: "Brand activation",
+  brand_comms: "Brand communications",
+  storytelling: "Storytelling",
+  campaigns: "Campaign management",
+  go_to_market: "Go-to-market",
+  market_research: "Market research",
+  consumer_insights: "Consumer insights",
+  budgeting: "Budget management",
+  social_media: "Social media",
+  influencer: "Influencer marketing",
+  content_marketing: "Content marketing",
+  email_marketing: "Email marketing",
+  seo: "SEO",
+  sea: "SEA",
+  performance: "Performance marketing",
+  pr: "PR",
+  events: "Events",
+  trade_marketing: "Trade marketing",
+  retail_media: "Retail media",
+  ecommerce: "E-commerce",
+  instagram: "Instagram",
+  tiktok: "TikTok",
+  crm: "CRM",
+  marketing_automation: "Marketing automation",
+  hubspot: "HubSpot",
+  salesforce: "Salesforce",
+  mailchimp: "Email tools",
+  google_ads: "Google Ads",
+  meta_ads: "Meta Ads",
+  google_analytics: "Google Analytics",
+  adobe_cc: "Adobe Creative Cloud",
+  canva: "Canva",
+  figma: "Figma",
+  cms: "CMS",
+  shopify: "Shop systems",
+  nielsen: "Nielsen / Circana",
+  excel: "Excel",
+  powerpoint: "PowerPoint",
+  genai: "Generative AI"
 };
 const slab = k => SKILL_LABEL[k] || String(k).replace(/_/g, " ");
-/* Generative-AI skills: the "genai" category of skill_demand.json,
-   which tops this list up when it loads. */
-const GENAI = new Set(["ai_agents", "llm", "genai", "prompting", "rag",
-  "openai_api", "ai_eval", "finetuning", "langchain", "vectordb"]);
+/* Brand skills: the "brand" category of skill_demand.json, which tops
+   this list up when it loads. */
+const BRAND_SKILLS = new Set([
+  "brand_strategy", "brand_management", "brand_positioning",
+  "brand_identity", "brand_awareness", "brand_activation",
+  "brand_comms", "storytelling"]);
 
 const CNAME = { de: "Germany", at: "Austria", ch: "Switzerland" };
 /* inline SVG flags: the emoji ones do not render on Windows */
@@ -161,7 +158,7 @@ Chart.register({
 
 /* Time charts hover the slot (day or week) under the cursor, even one
    without data, instead of the nearest point that has some, which
-   jumped right across the October outage. */
+   jumped right across any gap. */
 Chart.Interaction.modes.slot = (chart, e) => {
   const x = chart.scales.x, a = chart.chartArea;
   const n = chart.data.labels.length;
@@ -232,32 +229,25 @@ const cityName = s => {
    not change. Only the labels shown to a reader are rewritten, so
    nothing downstream of gold breaks.                              */
 const ROLE_LABEL = {
-  /* the seven AI families that replaced the single "ai / ml" one */
-  "ai engineer":        "AI Engineer",
-  "genai / llm":        "GenAI / LLM Engineer",
-  "ml engineer":        "ML Engineer",
-  "mlops":              "MLOps / ML Platform",
-  "ai consultant":      "AI Consulting",
-  "ai research":        "AI Research",   /* incl. applied scientist */
-  /* kept so an older data/ snapshot still renders a sane label if one
-     of these ever slips past the RETIRED filter */
-  "ai / ml":            "AI/ML (pre-split)",
-  "ai (other)":         "AI, role unspecified (retired)",
-
-  "data engineer":      "Data Engineer",
-  "data scientist":     "Data Scientist",
-  "data analyst":       "Data Analyst",
-  "data architect":     "Data Architect",
-  "analytics engineer": "Analytics Engineer",
-  "dwh / etl":          "Data Warehouse / ETL",
-  "data governance":    "Data Governance and Security",
-  "data consultant":    "Data Consultant",
-  "bi developer":       "BI Developer",
-  "all roles":          "All roles"
+  "brand management": "Brand Management",
+  "brand marketing": "Brand Marketing",
+  "brand strategy": "Brand Strategy",
+  "brand communications": "Brand Communications",
+  "marketing management": "Marketing (general)",
+  "product marketing": "Product Marketing",
+  "trade marketing": "Trade Marketing",
+  "performance marketing": "Performance Marketing",
+  "digital marketing": "Digital Marketing",
+  "content / seo": "Content / SEO",
+  "social media": "Social Media",
+  "crm / email": "CRM / Email",
+  "communications / pr": "Communications / PR",
+  "event marketing": "Event Marketing",
+  "employer branding": "Employer Branding",
+  "all roles": "All roles"
 };
 /* Chart.js clips a y-axis label once it needs more than about a
-   third of the chart width, which truncated "Data Governance and
-   Security". An array of strings renders as stacked lines, so wrap
+   third of the chart width, which truncates long role names. An array of strings renders as stacked lines, so wrap
    long names instead of shortening them.                          */
 const wrap = (s, max = 18) => {
   const out = [];
@@ -354,8 +344,8 @@ function bar(id, labels, datasets, horizontal, stacked, pct, ax) {
           `${c.dataset.label}: ${c.raw}%` } } : {}
       },
       /* ax.pick turns a bar into a link into the postings browser, so
-         a reader can go from "Data Engineer is the tallest bar" to the
-         973 rows that made it tall. Charts without a pick behave as
+         a reader can go from "this is the tallest bar" to the
+         rows that made it tall. Charts without a pick behave as
          before. */
       onClick: (e, els) => {
         if (ax.pick && els.length) ax.pick(els[0].index);
@@ -450,7 +440,7 @@ const isoWeek  = s => {
    history; this list only says why one happened, so every chart can
    label it. Add an entry if it ever happens again.                 */
 const OUTAGES = [
-  { from: "2026-10-11", to: "2026-10-25", why: "account issues" }
+  /* { from: "2027-01-10", to: "2027-01-12", why: "API limit" } */
 ];
 const outageIn = (a, b) =>
   OUTAGES.find(o => a <= o.to && b >= o.from) || null;
@@ -539,7 +529,13 @@ const bandPad = bands => ({ top: bands.some(b => b.label) ? 24 : 8 });
 
 /* ---------------- enhanced KPI block ---------------- */
 get("meta").then(m => {
-  if (!m) return;
+  if (!m || m.live_postings == null) {
+    set("kpi-when", "No data yet");
+    set("kpi", "The dashboard fills in after the first pipeline run.");
+    document.querySelectorAll("[data-needs-data]")
+      .forEach(e => e.hidden = true);
+    return;
+  }
   /* meta.updated arrives ISO (YYYY-MM-DD). The lead panel spells it
      out, with the weekday set quieter than the date itself. */
   if (m.updated) {
@@ -570,7 +566,7 @@ get("meta").then(m => {
     [CORAL, m.live_postings.toLocaleString(), "Live postings",
      "Germany, Austria and Switzerland"],
     [STEEL, m.employers.toLocaleString(), "Employers",
-     "advertising at least one data role"],
+     "advertising at least one marketing role"],
     [CLAY, Math.round(m.avg_age_days) + " days", "Mean days open",
      ratio ? `${ratio}× the median of ${m.median_age_days} days`
            : ""],
@@ -628,23 +624,23 @@ get("age_distribution").then(d => {
 });
 
 /* ---------------- country comparison ---------------- */
-/* AI share is not in country_breakdown, so it is summed out of
+/* Brand share is not in country_breakdown, so it is summed out of
    city_role_breakdown: that file's per-country totals match
    country_breakdown exactly, so the two columns agree. */
 Promise.all([get("country_breakdown"), get("city_role_breakdown")])
   .then(([d, cr]) => {
   if (!d || !d.length) return;
 
-  const aiPct = {};
+  const brandPct = {};
   if (cr && cr.length) {
-    const tot = {}, ai = {};
+    const tot = {}, brand = {};
     cr.forEach(r => {
       const c = r.country;
       tot[c] = (tot[c] || 0) + r.n_postings;
-      if (isAI(r.role_family)) ai[c] = (ai[c] || 0) + r.n_postings;
+      if (isBrand(r.role_family)) brand[c] = (brand[c] || 0) + r.n_postings;
     });
     Object.keys(tot).forEach(c => {
-      if (tot[c]) aiPct[c] = Math.round(1000 * (ai[c] || 0) / tot[c]) / 10;
+      if (tot[c]) brandPct[c] = Math.round(1000 * (brand[c] || 0) / tot[c]) / 10;
     });
   }
 
@@ -662,7 +658,7 @@ Promise.all([get("country_breakdown"), get("city_role_breakdown")])
       <dl>
         <dt>Mean age</dt><dd>${Math.round(r.avg_age_days)} days</dd>
         <dt>Open &gt; 60 days</dt><dd>${r.pct_over_60d}%</dd>
-        <dt>AI roles</dt><dd>${aiPct[r.country] ?? "-"}%</dd>
+        <dt>Brand roles</dt><dd>${brandPct[r.country] ?? "-"}%</dd>
         <dt>In English</dt><dd>${r.pct_english}%</dd>
         <dt>Salary shown</dt><dd>${r.pct_with_salary ?? "-"}%</dd>
       </dl>
@@ -1491,7 +1487,7 @@ get("role_breakdown").then(all => {
 
   /* --- role mix by country, as an over/under-index -----------------
      A 100% stacked bar over 15 roles is unreadable and mostly restates
-     that everyone hires Data Engineers. What is actually interesting is
+     the most common roles. What is actually interesting is
      deviation: this cell divides a country's share of a role by the
      DACH-wide share of that role. 1.00 is "exactly normal", 2.00 is
      "twice as into this as the region", 0.50 is half.
@@ -1634,6 +1630,8 @@ get("agency_comparison").then(d => {
    does not.                                                    */
 const PAGE = 10;
 let POSTINGS = [], ppage = 1;
+/* a value of the role filter that means "any brand role" */
+const BRAND_GROUP = "group:brand";
 
 /* Selected skills. Best-match, not AND: a posting qualifies if it
    names at least one selected skill, and the ones naming more are
@@ -1669,7 +1667,8 @@ function pFiltered() {
   const sen  = $p("psen").value;
 
   let out = POSTINGS.filter(r =>
-    (!fam  || r.role_family === fam) &&
+    (!fam  || (fam === BRAND_GROUP ? isBrand(r.role_family)
+                                   : r.role_family === fam)) &&
     (!ctry || r.country     === ctry) &&
     /* keyed country|city: Baden exists in all three countries, and
        so do several smaller names */
@@ -1678,7 +1677,8 @@ function pFiltered() {
     (!PSKILLS.size || pHits(r) > 0) &&
     (!q    || (r.title   || "").toLowerCase().includes(q)
            || (r.company || "").toLowerCase().includes(q)
-           || rSkills(r).some(sk => sk.includes(q))));
+           || rSkills(r).some(sk => sk.includes(q) ||
+                 slab(sk).toLowerCase().includes(q))));
 
   const sort = $p("psort").value;
   const byTitle = (a, b) =>
@@ -1772,7 +1772,7 @@ function pRender() {
     const tags = sk.length
       ? `<div class="tags">` +
         shown.map(x =>
-          `<span class="tag${PSKILLS.has(x) ? " on" : ""}">${esc(x)}</span>`)
+          `<span class="tag${PSKILLS.has(x) ? " on" : ""}">${esc(slab(x))}</span>`)
           .join("") +
         (sk.length > shown.length
           ? `<span class="tag">+${sk.length - shown.length}</span>` : "") +
@@ -1803,7 +1803,7 @@ function pRender() {
       (last > 1 ? `  ·  page ${ppage} of ${last}` : "") +
       (PSKILLS.size
         ? `  ·  naming ${PSKILLS.size > 1 ? "any of " : ""}` +
-          `${[...PSKILLS].join(", ")}` +
+          `${[...PSKILLS].map(slab).join(", ")}` +
           (PSKILLS.size > 1 ? ", best matches first" : "") : "") +
       (rows.length < POSTINGS.length
         ? `  ·  filtered from ${POSTINGS.length.toLocaleString()}` : "")
@@ -1863,6 +1863,12 @@ get("postings").then(d => {
         uniq("role_family").sort((a, b) =>
           rlab(a).localeCompare(rlab(b))),
         "All roles", rlab);
+  /* brand jobs are the main interest, so the list opens on them */
+  if (POSTINGS.some(r => isBrand(r.role_family))) {
+    $p("pfam").options[0].insertAdjacentHTML("afterend",
+      `<option value="${BRAND_GROUP}">All brand roles</option>`);
+    $p("pfam").value = BRAND_GROUP;
+  }
   pFill($p("pctry"),
         uniq("country").sort(),
         "All countries", c => (CNAME && CNAME[c]) || c.toUpperCase());
@@ -1897,7 +1903,7 @@ get("postings").then(d => {
     $p("pskillchips").innerHTML = list.map(x =>
       `<button type="button" data-skill="${esc(x)}"
                aria-pressed="${PSKILLS.has(x)}">` +
-      `${esc(x)}<span class="n">${skCount[x].toLocaleString()}</span>` +
+      `${esc(slab(x))}<span class="n">${skCount[x].toLocaleString()}</span>` +
       `</button>`).join("");
 
     const more = $p("pskillmore");
@@ -2010,12 +2016,6 @@ get("skill_demand").then(d => {
 get("history").then(h => {
   if (!h) return;
 
-  /* Snapshots before 2026-08-08 were written while the AI split and
-     the staleness cap were still changing, so their numbers are not
-     comparable. The tracker starts on the first clean day. */
-  const MIN_DATE = "2026-08-08";
-  h = h.filter(r => iso(r.snapshot_date) >= MIN_DATE);
-
   const rows = (m, dim) => h.filter(r => r.metric === m &&
                                          r.dimension === dim);
   const snaps = [...new Set(h.map(r => r.snapshot_date))].sort();
@@ -2025,9 +2025,8 @@ get("history").then(h => {
   if (!tsec) return;
   tsec.hidden = false;
 
-  const RETIRED = new Set(["ai (other)", "ai / ml"]);
   const roles = [...new Set(h.filter(r => r.metric === "role_count"
-                                       && !RETIRED.has(r.dimension))
+                                       && isLive(r.dimension))
       .map(r => r.dimension))]
       .sort((a, b) => {
         const v = f => (rows("role_count", f).slice(-1)[0] || {}).value || 0;
@@ -2323,7 +2322,7 @@ get("history").then(h => {
 
   /* ---- this pipeline's own error rates ---- */
   get("meta").then(m => {
-    if (!m) return;
+    if (!m || m.live_postings == null) return;
     const el = document.getElementById("n14_quality");
     if (!el) return;
 
@@ -2335,13 +2334,12 @@ get("history").then(h => {
       ["Descriptions truncated",
        m.desc_truncated_pct != null
          ? m.desc_truncated_pct + "%" : "-"],
-      /* Not per-run. One-off manual spot check on a hand-labelled
-         sample; the pipeline does not recompute these. Hardcoded on
-         purpose so they are never mistaken for a live metric. */
+      /* Set in notebook 06 after a manual spot check. Never filled in
+         with a default: an unmeasured score must not look measured. */
       ["Matcher precision (spot check)",
-       m.matcher_precision ?? "0.93"],
+       m.matcher_precision ?? "Not measured"],
       ["Matcher recall (spot check)",
-       m.matcher_recall ?? "0.89"],
+       m.matcher_recall ?? "Not measured"],
     ];
 
     el.innerHTML = cards.map(([k, v]) =>
@@ -2397,12 +2395,7 @@ get("history").then(h => {
       const base = {};
       (sd || []).forEach(r => base[r.skill] = r.pct_postings);
 
-      /* live() because this picker is built from whatever families
-         skill_by_role.json contains, and that file lagged the split
-         for weeks: it kept offering an "AI/ML (pre-split)" button long
-         after the family stopped existing. Filtering here means a
-         stale export degrades to fewer buttons rather than to a wrong
-         one. */
+      /* live() drops any family this tracker does not publish */
       const byRole = {};
       (hasRoles ? live(sr) : []).forEach(r => {
         (byRole[r.role_family] = byRole[r.role_family] || []).push(r);
@@ -2427,7 +2420,7 @@ get("history").then(h => {
         if (titleA) titleA.textContent =
           "Share of all postings mentioning it";
 
-        const top = (sd || []).filter(r => r.skill !== "sap")
+        const top = (sd || [])
           .slice(0, NBARS);
         if (!top.length) return;
 
@@ -2652,29 +2645,19 @@ get("history").then(h => {
       const hasRoles =
         !!(cr && cr.length && cr[0].role_family !== undefined && selR);
 
-      /* ---- totals and AI share per city, from the role cut ----
-         AI is six families, so this sums the set rather than testing
-         one string. AI_SET is defined once at the top. Retired
-         families are stripped first, so an old data/ snapshot cannot
-         quietly inflate a city's AI share with rows the rest of the
-         page no longer counts.
-
-         One axis, not two. There used to be a second "role named"
-         share because the vague bucket was published alongside the
-         named ones; now nothing vague is published and the two
-         numbers would be identical.                              */
+      /* ---- totals and brand share per city, from the role cut ---- */
       const crLive = (cr && cr.length) ? live(cr) : [];
-      const cityTotal = {}, aiShare = {};
+      const cityTotal = {}, brandShare = {};
       if (crLive.length && crLive[0].role_family !== undefined) {
-        const ai = {};
+        const brand = {};
         crLive.forEach(r => {
           const k = `${r.country}|${r.city}`;
-          const rf = String(r.role_family).toLowerCase();
           cityTotal[k] = (cityTotal[k] || 0) + r.n_postings;
-          if (AI_SET.has(rf)) ai[k] = (ai[k] || 0) + r.n_postings;
+          if (isBrand(r.role_family))
+            brand[k] = (brand[k] || 0) + r.n_postings;
         });
         Object.keys(cityTotal).forEach(k => {
-          aiShare[k] = +(100 * (ai[k] || 0) / cityTotal[k]).toFixed(1);
+          brandShare[k] = +(100 * (brand[k] || 0) / cityTotal[k]).toFixed(1);
         });
       }
 
@@ -2695,7 +2678,7 @@ get("history").then(h => {
           age: r.avg_age_days,
           english: r.pct_english,
           agency: r.pct_agency,
-          ai:     aiShare[`${r.country}|${r.city}`]     ?? 0
+          brand:  brandShare[`${r.country}|${r.city}`]  ?? 0
         }))
         .sort(byCountryThenSize);
 
@@ -2735,7 +2718,7 @@ get("history").then(h => {
         ["Avg days open",   "age",      v => Math.round(v) + " d"],
         ["% in English",    "english",  v => v + "%"],
         ["% via agency",    "agency",   v => v + "%"],
-        ["% AI roles",      "ai",       v => v + "%"]
+        ["% brand roles",   "brand",    v => v + "%"]
       ];
       const AX_ROLE = [
         ["Live listings", "listings", v => v.toLocaleString()],
@@ -2955,7 +2938,7 @@ get("history").then(h => {
 /* ===== New postings per day (below the trend) ======== */
 /* Reads new_postings_daily.json from the gold registry, */
 /* keyed on created_date: the day Adzuna lists the       */
-/* advert. The registry started on 27 Aug 2026, so the   */
+/* advert. The registry starts with the first run, so the */
 /* chart starts there; before it, only adverts still     */
 /* online on that first run could be counted, which     */
 /* would read as a ramp that never happened.             */
@@ -2965,7 +2948,6 @@ get("history").then(h => {
 /* ===================================================== */
 
 (function () {
-  const NP_START = "2026-08-27";
   /* every Monday-to-Sunday week gets its own colour, rotating, keyed
      on the week itself so a week keeps its colour in every timeframe */
   const WEEK_PAL = [STEEL, AMBER, SAGE, PLUM, TEAL, CLAY, INDIGO, OLIVE];
@@ -2974,6 +2956,7 @@ get("history").then(h => {
 
   Promise.all([get("new_postings_daily"), RUNS]).then(([nd, runs]) => {
 
+    const NP_START = runs ? runs.first : "";
     /* older exports called the column "day" */
     let rows = (nd || [])
       .map(r => ({ ...r, day: iso(r.created_date || r.day) }));
@@ -3258,7 +3241,7 @@ get("history").then(h => {
 
 /* ===================================================== */
 /* ===== Small charts shared by the role profiles, ===== */
-/* ===== the AI vocabulary and the run calendar    ===== */
+/* ===== the top skills and the run calendar       ===== */
 /* ===================================================== */
 
 /* the dark map tooltip, reused */
@@ -3366,7 +3349,7 @@ function initRoleProfiles() {
     by[b].length - by[a].length || rlab(a).localeCompare(rlab(b)));
   const rank = {};
   roles.forEach((r, i) => rank[r] = i + 1);
-  let cur = roles[0];
+  let cur = roles.find(isBrand) || roles[0];
 
   function stats(rf) {
     const rs = by[rf], n = rs.length;
@@ -3402,9 +3385,10 @@ function initRoleProfiles() {
     };
   }
 
-  /* chips: data roles, then AI roles, biggest first */
-  $("rp-chips").innerHTML = [["Data roles", r => !isAI(r)],
-                             ["AI roles", r => isAI(r)]].map(([lab, f]) =>
+  /* chips: brand roles first, biggest first within each row */
+  $("rp-chips").innerHTML = [["Brand roles", r => isBrand(r)],
+                             ["Other marketing", r => !isBrand(r)]]
+    .filter(([, f]) => roles.some(f)).map(([lab, f]) =>
     `<div class="rp-chiprow"><span class="lab">${lab}</span>` +
     roles.filter(f).map(rf =>
       `<button type="button" class="chip" data-rf="${esc(rf)}"
@@ -3427,11 +3411,11 @@ function initRoleProfiles() {
 
   function draw() {
     const x = stats(cur), col = rcol(cur, 0), name = rlab(cur);
-    const ai = isAI(cur);
+    const brand = isBrand(cur);
     $("rp-chips").querySelectorAll("button").forEach(b =>
       b.setAttribute("aria-pressed", String(b.dataset.rf === cur)));
-    $("rp-tag").textContent = ai ? "AI role" : "Data role";
-    $("rp-tag").style.background = ai ? CORAL : STEEL;
+    $("rp-tag").textContent = brand ? "Brand role" : "Marketing role";
+    $("rp-tag").style.background = brand ? CORAL : STEEL;
     $("rp-name").textContent = name;
     $("rp-posts").textContent = `See all ${nf(x.n)} ${name} postings ↑`;
 
@@ -3495,7 +3479,7 @@ function initRoleProfiles() {
     hbars($("rp-skills"), x.skills.slice(0, 8).map(([k, v]) => {
       const p = 100 * v / x.n, m = 100 * (mSk[k] || 0) / N;
       return {
-        label: slab(k), v: p, m, color: GENAI.has(k) ? CORAL : STEEL,
+        label: slab(k), v: p, m, color: BRAND_SKILLS.has(k) ? CORAL : STEEL,
         val: pct1(p),
         tip: `<b>${esc(slab(k))}</b><em>${pct1(p)}</em> of ${esc(name)} ` +
              `postings (${nf(v)})<br>All postings: ${pct1(m)}` +
@@ -3509,22 +3493,22 @@ function initRoleProfiles() {
 
   sec.hidden = false;
   draw();
-  /* the GenAI set may grow once skill_demand.json is in */
+  /* the brand set may grow once skill_demand.json is in */
   get("skill_demand").then(sd => {
-    (sd || []).forEach(r => { if (r.skill_category === "genai") GENAI.add(r.skill); });
+    (sd || []).forEach(r => { if (r.skill_category === "brand") BRAND_SKILLS.add(r.skill); });
     draw();
   });
 }
 
 
-/* ---------------- AI vocabulary ----------------
-   Top 15 skills, generative-AI ones in coral.                     */
+/* ---------------- top skills ----------------
+   Top 15 skills, brand ones in coral.                     */
 get("skill_demand").then(sd => {
   const sec = document.getElementById("vocab-section");
   if (!Array.isArray(sd) || !sd.length) return;
-  sd.forEach(r => { if (r.skill_category === "genai") GENAI.add(r.skill); });
+  sd.forEach(r => { if (r.skill_category === "brand") BRAND_SKILLS.add(r.skill); });
   if (!sec) return;   /* the top-15 panel was removed from the page */
-  const isG = r => GENAI.has(r.skill);
+  const isG = r => BRAND_SKILLS.has(r.skill);
   const top = sd.slice().sort((a, b) =>
     b.pct_postings - a.pct_postings || b.n_postings - a.n_postings)
     .slice(0, 15);
@@ -3536,7 +3520,7 @@ get("skill_demand").then(sd => {
     color: isG(r) ? CORAL : STEEL, val: r.pct_postings.toFixed(1) + "%",
     tip: `<b>${esc(slab(r.skill))}</b><em>${r.pct_postings}%</em> of ` +
          `postings (${nf(r.n_postings)})` +
-         (isG(r) ? "<br>Generative-AI skill" : "")
+         (isG(r) ? "<br>Brand skill" : "")
   }));
   const half = Math.ceil(rows.length / 2);
   hbars(document.getElementById("vocab-a"), rows.slice(0, half),
@@ -3555,7 +3539,7 @@ get("skill_demand").then(sd => {
    so a skill added to the dictionary mid-window can't show up as
    "rising", and skills under 0.5% of postings are left out as too
    thin. The line next to the buttons says which days are compared;
-   across the October outage the earlier window sits before it.    */
+   across a longer gap the earlier window sits before it.          */
 get("history").then(h => {
   const sec = document.getElementById("movers-section");
   if (!sec || !Array.isArray(h)) return;
@@ -3569,14 +3553,12 @@ get("history").then(h => {
   if (days.length < 14) return;
   const last = days[days.length - 1];
   const recent = days.slice(-7);
-  /* the same clean start as the trend chart */
-  const START = "2026-08-08";
 
   const earlierFor = span => span === "start"
-    ? days.filter(d => d >= START).slice(0, 7)
+    ? days.slice(0, 7)
     : days.filter(d => d <= addDays(last, -(+span))).slice(-7);
   const RANGES = [["7", "1 week"], ["14", "2 weeks"], ["30", "1 month"],
-                  ["60", "2 months"], ["start", "Since Aug"]]
+                  ["60", "2 months"], ["start", "Since start"]]
     .filter(([v]) => {
       const e = earlierFor(v);
       return e.length === 7 && e[6] < recent[0];
@@ -3745,7 +3727,7 @@ RUNS.then(runs => {
       `<span class="tag">⚠ Incident · ${fRange(lastOut.from, lastOut.to)} ` +
       `${lastOut.to.slice(0, 4)}</span>` +
       `<h3>${lastOut.n} days without a run</h3><dl>` +
-      `<div><dt>Why</dt><dd>Account blocked (${lastOut.outage.why}).</dd></div>` +
+      `<div><dt>Why</dt><dd>${esc(cap(lastOut.outage.why))}.</dd></div>` +
       `<div><dt>Impact</dt><dd>No snapshots, shaded in the charts.</dd></div>` +
       (set.has(back) ? `<div><dt>Since</dt><dd>Back daily from ${fDay(back)}` +
         (restart === back ? `, ${nf(streak)} runs in a row.` : ".") +
@@ -3768,12 +3750,10 @@ get("history").then(h => {
   const cv = document.getElementById("sktrend");
   if (!sec || !pick || !cv || !Array.isArray(h)) return;
 
-  const START = "2026-08-08";        /* same clean start as the trend */
   const MAX_SEL = 8, TOP = 16;
   const by = {}, runSet = new Set();
   h.forEach(r => {
     const d = iso(r.snapshot_date);
-    if (d < START) return;
     runSet.add(d);
     if (r.metric !== "skill_pct") return;
     (by[r.dimension] = by[r.dimension] || {})[d] = r.value;

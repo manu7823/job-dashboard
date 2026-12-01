@@ -27,7 +27,12 @@ jobs:
       - name: Read the publish date
         id: fresh
         run: |
-          updated=$(python3 -c "import json; print(json.load(open('docs/data/meta.json'))['updated'][:10])")
+          updated=$(python3 -c "import json; print((json.load(open('docs/data/meta.json')).get('updated') or '')[:10])")
+          if [ -z "$updated" ]; then
+            echo "age=none" >> "$GITHUB_OUTPUT"
+            echo "::notice::No data published yet, nothing to check"
+            exit 0
+          fi
           today=$(date -u +%F)
           age=$(( ( $(date -u -d "$today" +%s) - $(date -u -d "$updated" +%s) ) / 86400 ))
           echo "updated=$updated" >> "$GITHUB_OUTPUT"
@@ -35,7 +40,7 @@ jobs:
           echo "Data last published $updated, $age day(s) ago"
 
       - name: Data is stale, open or update the issue
-        if: steps.fresh.outputs.age != '0'
+        if: steps.fresh.outputs.age != '0' && steps.fresh.outputs.age != 'none'
         run: |
           updated="${{ steps.fresh.outputs.updated }}"
           age="${{ steps.fresh.outputs.age }}"

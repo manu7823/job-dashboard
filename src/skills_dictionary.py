@@ -1,94 +1,120 @@
 SKILLS = {
- # languages
- "sql":         {"cat": "language",   "aliases": [r"\bsql\b"]},
- "python":      {"cat": "language",   "aliases": [r"\bpython\b"]},
- "scala":       {"cat": "language",   "aliases": [r"\bscala\b"]},
- "java":        {"cat": "language",   "aliases": [r"\bjava\b(?!script)"]},
- "javascript":  {"cat": "language",   "aliases": [r"\bjavascript\b",
-                                                 r"\btypescript\b"]},
- "php":         {"cat": "language",   "aliases": [r"\bphp\b"]},
- "r_lang":      {"cat": "language",   "aliases": [
-                                                 r"(?<=[ ,/(])r(?=[ ,/)])"]},
+ # brand
+ "brand_strategy":   {"cat": "brand", "aliases": [
+     r"\bbrand[\s\-]strateg\w*", r"\bmarkenstrateg\w*"]},
+ "brand_management": {"cat": "brand", "aliases": [
+     r"\bbrand[\s\-]management\b", r"\bmarkenf(?:ü|ue)hrung\b",
+     r"\bmarkenmanagement\b"]},
+ "brand_positioning": {"cat": "brand", "aliases": [
+     r"\bbrand[\s\-]positioning\b", r"\bmarkenpositionierung\b"]},
+ "brand_identity":   {"cat": "brand", "aliases": [
+     r"\bbrand[\s\-]identity\b", r"\bmarkenidentit(?:ä|ae)t\b",
+     r"\bcorporate[\s\-](?:identity|design)\b"]},
+ "brand_awareness":  {"cat": "brand", "aliases": [
+     r"\bbrand[\s\-]awareness\b", r"\bmarkenbekanntheit\b"]},
+ "brand_activation": {"cat": "brand", "aliases": [
+     r"\bbrand[\s\-](?:activation|experience)s?\b",
+     r"\bmarkenaktivierung\w*", r"\bmarkenerlebnis\w*"]},
+ "brand_comms":      {"cat": "brand", "aliases": [
+     r"\bbrand[\s\-]communications?\b", r"\bmarkenkommunikation\b"]},
+ "storytelling":     {"cat": "brand", "aliases": [
+     r"\bstorytelling\b"]},
 
- # processing
- "spark":       {"cat": "processing", "aliases": [r"\bapache spark\b",
-                                                 r"\bpyspark\b",
-                                                 r"\bspark\b"]},
- "hadoop":      {"cat": "legacy",     "aliases": [r"\bhadoop\b",
-                                                 r"\bhdfs\b",
-                                                 r"\bmapreduce\b",
-                                                 r"\bhive\b"]},
- "kafka":       {"cat": "streaming",  "aliases": [r"\bkafka\b"]},
- "flink":       {"cat": "streaming",  "aliases": [r"\bflink\b"]},
+ # strategy and research
+ "campaigns":        {"cat": "strategy", "aliases": [
+     r"\bcampaign[\s\-](?:management|planning)\b",
+     r"\bmarketingkampagnen?\b",
+     r"\bkampagnen(?:management|planung|steuerung)\b",
+     r"\b(?:marketing|360[\s°\-]*(?:grad)?)[\s\-](?:campaigns?|kampagnen?)\b"]},
+ "go_to_market":     {"cat": "strategy", "aliases": [
+     r"\bgo[\s\-]to[\s\-]market\b", r"\bgtm[\s\-]strateg\w*",
+     r"\bproduct launch(?:es)?\b", r"\bprodukteinf(?:ü|ue)hrung\w*"]},
+ "market_research":  {"cat": "strategy", "aliases": [
+     r"\bmarket research\b", r"\bmarktforschung\w*",
+     r"\bmarktanalysen?\b"]},
+ "consumer_insights": {"cat": "strategy", "aliases": [
+     r"\b(?:consumer|customer|shopper)[\s\-]insights?\b"]},
+ "budgeting":        {"cat": "strategy", "aliases": [
+     r"\bbudgetverantwortung\b", r"\bbudget(?:planung|steuerung)\b",
+     r"\b(?:marketing[\s\-])?budget (?:management|responsibility)\b"]},
 
- # platforms
- "databricks":  {"cat": "platform",   "aliases": [r"\bdatabricks\b"]},
- "snowflake":   {"cat": "warehouse",  "aliases": [r"\bsnowflake\b"]},
- "bigquery":    {"cat": "warehouse",  "aliases": [r"\bbigquery\b"]},
- "redshift":    {"cat": "warehouse",  "aliases": [r"\bredshift\b"]},
- "synapse":     {"cat": "warehouse",  "aliases": [r"\bsynapse\b"]},
+ # channels
+ "social_media":     {"cat": "channel", "aliases": [
+     r"\bsocial[\s\-]?media\b"]},
+ "influencer":       {"cat": "channel", "aliases": [
+     r"\binfluencer\w*"]},
+ "content_marketing": {"cat": "channel", "aliases": [
+     r"\bcontent[\s\-]?marketing\b",
+     r"\bcontent[\s\-]?(?:creation|strateg\w*|erstellung)\b"]},
+ "email_marketing":  {"cat": "channel", "aliases": [
+     r"\be-?mail[\s\-]?marketing\b", r"\bnewsletter\w*"]},
+ "seo":              {"cat": "channel", "aliases": [r"\bseo\b"]},
+ # bare "sea" is also the ocean
+ "sea":              {"cat": "channel", "aliases": [
+     r"(?<=seo/)sea\b", r"(?<=seo / )sea\b", r"(?<=seo & )sea\b",
+     r"(?<=seo, )sea\b", r"(?<=seo und )sea\b",
+     r"(?<=seo and )sea\b",
+     r"\bsea[\s\-](?:manager|kampagnen?|campaigns?)\b",
+     r"\bsearch engine advertising\b",
+     r"\bsuchmaschinenwerbung\b"]},
+ "performance":      {"cat": "channel", "aliases": [
+     r"\bperformance[\s\-]?marketing\b",
+     r"\bpaid[\s\-](?:media|social|search)\b"]},
+ "pr":               {"cat": "channel", "aliases": [
+     r"\bpublic relations\b", r"\bpressearbeit\b",
+     r"(?<![\w.])pr(?=[\s\-](?:arbeit|manager|agentur|strateg))"]},
+ "events":           {"cat": "channel", "aliases": [
+     r"\bevent[\s\-]?(?:marketing|management|planung)\b",
+     r"\bmessen und events\b", r"\btrade shows?\b"]},
+ "trade_marketing":  {"cat": "channel", "aliases": [
+     r"\b(?:trade|shopper)[\s\-]?marketing\b",
+     r"\bhandelsmarketing\b", r"\bpoint of sale\b"]},
+ "retail_media":     {"cat": "channel", "aliases": [
+     r"\bretail[\s\-]media\b"]},
+ "ecommerce":        {"cat": "channel", "aliases": [
+     r"\be-?commerce\b"]},
+ "instagram":        {"cat": "channel", "aliases": [r"\binstagram\b"]},
+ "tiktok":           {"cat": "channel", "aliases": [r"\btik[\s\-]?tok\b"]},
 
- # orchestration / transform
- "airflow":     {"cat": "orchestr",   "aliases": [r"\bapache airflow\b",
-                                                 r"\bairflow\b"]},
- "dbt":         {"cat": "transform",  "aliases": [r"\bdbt\b"]},
- "ssis":        {"cat": "legacy",     "aliases": [r"\bssis\b"]},
- "talend":      {"cat": "legacy",     "aliases": [r"\btalend\b"]},
+ # tools
+ "crm":              {"cat": "tool", "aliases": [r"\bcrm\b"]},
+ "marketing_automation": {"cat": "tool", "aliases": [
+     r"\bmarketing[\s\-]?automation\b",
+     r"\bmarketing[\s\-]?automatisierung\b"]},
+ "hubspot":          {"cat": "tool", "aliases": [r"\bhubspot\b"]},
+ "salesforce":       {"cat": "tool", "aliases": [r"\bsalesforce\b"]},
+ "mailchimp":        {"cat": "tool", "aliases": [
+     r"\bmailchimp\b", r"\bklaviyo\b", r"\bbrevo\b"]},
+ "google_ads":       {"cat": "tool", "aliases": [
+     r"\bgoogle[\s\-]?ad(?:s|words)\b"]},
+ "meta_ads":         {"cat": "tool", "aliases": [
+     r"\b(?:meta|facebook)[\s\-](?:ads|business)\b"]},
+ "google_analytics": {"cat": "tool", "aliases": [
+     r"\bgoogle[\s\-]analytics\b", r"\bga4\b"]},
+ "adobe_cc":         {"cat": "tool", "aliases": [
+     r"\badobe (?:creative|cc|photoshop|indesign|illustrator)\b",
+     r"\bcreative (?:cloud|suite)\b",
+     r"\bphotoshop\b", r"\bindesign\b"]},
+ "canva":            {"cat": "tool", "aliases": [r"\bcanva\b"]},
+ "figma":            {"cat": "tool", "aliases": [r"\bfigma\b"]},
+ "cms":              {"cat": "tool", "aliases": [
+     r"\bcms\b", r"\bwordpress\b", r"\btypo3\b",
+     r"\bcontent[\s\-]management[\s\-]system\w*"]},
+ "shopify":          {"cat": "tool", "aliases": [
+     r"\bshopify\b", r"\bshopware\b"]},
+ "nielsen":          {"cat": "tool", "aliases": [
+     r"\bnielsen(?:iq)?\b", r"\bcircana\b"]},
+ # bare "excel" is also an English verb
+ "excel":            {"cat": "tool", "aliases": [
+     r"\b(?:ms|microsoft)[\s\-]excel\b",
+     r"\bexcel[\s\-]?(?:kenntnisse|skills)\b"]},
+ "powerpoint":       {"cat": "tool", "aliases": [r"\bpowerpoint\b"]},
 
- # databases
- "postgres":    {"cat": "database",   "aliases": [r"\bpostgresql\b",
-                                                 r"\bpostgres\b"]},
- "mysql":       {"cat": "database",   "aliases": [r"\bmysql\b"]},
- "mssql":       {"cat": "database",   "aliases": [r"\bsql server\b",
-                                                 r"\bt-sql\b",
-                                                 r"\bms sql\b"]},
- "oracle":      {"cat": "database",   "aliases": [r"\boracle\b"]},
- "mongodb":     {"cat": "database",   "aliases": [r"\bmongodb\b",
-                                                 r"\bmongo\b"]},
- "elastic":     {"cat": "database",   "aliases": [r"\belasticsearch\b"]},
-
- # cloud
- "aws":         {"cat": "cloud",      "aliases": [r"\baws\b",
-                                                 r"\bamazon web services\b"]},
- "azure":       {"cat": "cloud",      "aliases": [r"\bazure\b",
-                                                 r"\bdata factory\b"]},
- "gcp":         {"cat": "cloud",      "aliases": [r"\bgcp\b",
-                                                 r"\bgoogle cloud\b"]},
-
- # devops
- "docker":      {"cat": "devops",     "aliases": [r"\bdocker\b"]},
- "kubernetes":  {"cat": "devops",     "aliases": [r"\bkubernetes\b",
-                                                 r"\bk8s\b"]},
- "terraform":   {"cat": "devops",     "aliases": [r"\bterraform\b"]},
- "git":         {"cat": "devops",     "aliases": [r"\bgithub\b",
-                                                 r"\bgitlab\b",
-                                                 r"\bgit\b"]},
- "cicd":        {"cat": "devops",     "aliases": [r"\bci/cd\b",
-                                                 r"\bjenkins\b"]},
-
- # bi
- "powerbi":     {"cat": "bi",         "aliases": [r"\bpower ?bi\b"]},
- "tableau":     {"cat": "bi",         "aliases": [r"\btableau\b"]},
- "looker":      {"cat": "bi",         "aliases": [r"\blooker\b"]},
- "qlik":        {"cat": "bi",         "aliases": [r"\bqlik\b"]},
- "excel":       {"cat": "bi",         "aliases": [r"\bexcel\b"]},
-
- # ml
- "pytorch":     {"cat": "ml",         "aliases": [r"\bpytorch\b"]},
- "tensorflow":  {"cat": "ml",         "aliases": [r"\btensorflow\b"]},
- "sklearn":     {"cat": "ml",         "aliases": [r"\bscikit-?learn\b",
-                                                 r"\bsklearn\b"]},
- "llm":         {"cat": "ml",         "aliases": [r"\bllm\b",
-                                                 r"\bgenai\b",
-                                                 r"\bgenerative ai\b",
-                                                 r"\brag\b"]},
-
- # practice
- "sap":           {"cat": "enterprise", "aliases": [r"\bsap\b"]},
- "etl":           {"cat": "practice",   "aliases": [r"\betl\b", r"\belt\b"]},
- "datawarehouse": {"cat": "practice",   "aliases": [
-                                                    r"\bdata warehouse\b", r"\bdwh\b",
-                                                    r"\bdata lakehouse\b", r"\bdata lake\b"]},
+ # ai
+ "genai":            {"cat": "ai", "aliases": [
+     r"\bgen[\s\-]?ai\b", r"\bgenerative[rn]? (?:ai|ki)\b",
+     r"\bchatgpt\b", r"\bmidjourney\b",
+     r"\b(?:ai|ki)[\s\-]tools?\b"]},
 }
 
 

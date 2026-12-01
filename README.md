@@ -1,109 +1,95 @@
-<div align="center">
+# Brand and marketing jobs in Germany, Austria and Switzerland
 
-# What's up with the AI/Data job market in Austria, Germany and Switzerland?
+[![tests](https://github.com/manu7823/job-dashboard/actions/workflows/tests.yml/badge.svg)](https://github.com/manu7823/job-dashboard/actions/workflows/tests.yml)
 
-[![tests](https://img.shields.io/github/actions/workflow/status/Chrisinho8/DACH-data-job-market/tests.yml?branch=main&label=tests&labelColor=221F1A&color=6FA37F&style=flat-square)](https://github.com/Chrisinho8/DACH-data-job-market/actions/workflows/tests.yml)
-[![live postings](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FChrisinho8%2FDACH-data-job-market%2Fmain%2Fdocs%2Fdata%2Fmeta.json&query=%24.live_postings&label=live%20postings&labelColor=221F1A&color=E3A23F&style=flat-square&cacheSeconds=1800)](https://Chrisinho8.github.io/DACH-data-job-market/)
+A job tracker for the DACH marketing market, **focused on brand marketing**. A Databricks pipeline searches the Adzuna API, removes duplicates, sorts jobs by title and publishes the results to a static dashboard. The job list opens on brand roles, and wider marketing roles are one filter away.
 
-**[Open the live tracker](https://Chrisinho8.github.io/DACH-data-job-market/)** • [![updated](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FChrisinho8%2FDACH-data-job-market%2Fmain%2Fdocs%2Fdata%2Fmeta.json&query=%24.updated&label=updated&labelColor=221F1A&color=E56743&style=flat-square&cacheSeconds=1800)](https://Chrisinho8.github.io/DACH-data-job-market/)
+`docs/data/` has no job data until the pipeline's first full run is published.
 
-</div>
+## What is included
 
-A daily snapshot of the DACH AI/data-job market: **3,500+ live postings from 1,500+ employers** across Germany, Austria and Switzerland. Every day at 08:00 UTC+2 a Databricks pipeline queries the Adzuna API for 18 AI/data related job titles in all three countries, deduplicates and classifies the results through a bronze/silver/gold Delta Lake. It then gets scanned against a curated 71-term skills dictionary and published to a static GitHub Page.
+| Group | Roles |
+|---|---|
+| **Brand** | Brand management, brand marketing, brand strategy, brand communications |
+| **Marketing** | General marketing, product, trade, performance, digital, content/SEO, social media, CRM/email, communications/PR, events, employer branding |
 
-## How the tracker might help you
+Employer branding is not counted as a brand role because it is usually HR work.
 
-- **See the shape of the market** - volumes by role, city and country, how long postings stay open, seniority mix, tool mentions and many more.
-- **Read the postings behind any number.** Every chart is a count of real postings, and those postings are browsable: search by title or employer, filter by role, country, city and seniority, sort by newest or longest-open.
-- **Watch it move.** Nothing is ever overwritten, so each run adds to the record and every figure gains a second dimension: not just how many AI roles are open, but whether that number is climbing or declining.
+**Left out:**
 
-## Overview of the map
+- Entry programmes (Ausbildung, Werkstudent, Praktikum, Volontariat, Trainee)
+- Brand ambassador, promotion and shop jobs
+- Design, trademark law, controlling and technical roles
+- Fire safety jobs: "Brand" is also German for fire, so a search can return *Brandschutz* jobs
 
-Demo of 06/11/2026
- 
+Excluded jobs are saved in `jobs.marketing_silver.excluded`. Notebook 03 also lists excluded titles that mention a brand or marketing, so you can spot jobs that were wrongly left out.
 
-<p align="center">
-  <img src="assets/map-demo.gif" width="820"
-       alt="Filtering the DACH map by role and switching between the bubble and heat-map views">
-</p>
-
-
-## Main take-aways of the data (State of 20.08.2026)
-
-**Germany is the biggest market.** 3,133 of 3,625 postings are German - 86.4%, against 6.2% Austrian and 7.3% Swiss. The blue and green clusters on the map are Vienna, Graz, Linz, Innsbruck and the Zurich-Bern-Geneva line, and that is close to all of them. Any single-country claim about AT or CH rests on a few dozen adverts per family.
- 
-**Hiring is concentrated in a handful of cities.** Berlin (422) and Munich (344) are 21% of DACH between them; the top five are 36%. The rest is spread across 250-odd cities - the scatter of small bubbles through the Rhine-Ruhr and the south - most of them carrying single-digit counts.
- 
-**Speed varies more by city than by role.** Düsseldorf clears in 48 days and Munich in 49, while Frankfurt sits at 80, Zurich at 104 and Vienna at 105. The two non-German capitals are the slowest markets on the board, at more than twice Munich's pace, and the red figures in the "Avg days" column are where that shows.
- 
-**Berlin and Munich are where AI hiring is the most prominent.** 37% of Berlin's postings and 42% of Munich's are AI-related roles, against 19% in Hamburg and 13% in Düsseldorf. Berlin is also the most international: 58.5% of its postings are in English, versus 14.9% in Düsseldorf.
-
-
- 
-## Scope: what counts as a AI/Data job
-
-**Data:** data engineer, data analyst, data scientist, data architect, analytics engineer, DWH / ETL, data governance, data consultant, BI developer.
-
-**AI:** AI engineer, GenAI / LLM, ML engineer, MLOps, AI consultant, AI research.
-
-**Excluded:**  Titles saying "AI"/"KI" and naming no role, Data centre infrastructure, General software, cloud and DevOps engineering, 
-Speculative applications.
-
-Note: Excluded rows land in `silver.excluded` so the decision stays auditable.
-
-## Architecture of the pipeline
+## How it works
 
 ```
-Adzuna API              de · at · ch, 16 job titles
-    │
-    ▼
-Unity Catalog volume    raw JSON cached, one file per query
-    │
-    ▼
-Auto Loader             trigger availableNow
-    │
-    ▼
-BRONZE    Delta         append-only, every snapshot preserved
-    │
-    ▼
-SILVER    Delta         parsed, classified, scope-filtered,
-    │                   deduplicated, quality-gated
-    ▼
-GOLD      Delta         aggregates + daily history,
-    │                   postings_public (the one row-level table)
-    ▼
-docs/data/*.json        committed to this repo
-    │
-    ▼
-GitHub Pages            static site, no backend
+Adzuna API        de, at, ch: 6 brand and 10 wider marketing searches
+    |
+01  raw JSON      jobs.marketing_bronze.raw (volume)
+02  bronze        Auto Loader, append-only raw responses
+03  silver        classify, filter, deduplicate, check quality
+04  skills        match titles and descriptions to a skills list
+05  gold          totals, history and the public job list
+06  publish       commit docs/data/*.json to GitHub
+    |
+GitHub Pages      static site in docs/
 ```
 
+Marketing tables use their own `marketing_*` schemas, so they do not mix with tables from the original data/AI tracker. Both use the credentials in `jobs.bronze.conf`.
 
-## Limitations of this tracker
+## Customise it
 
+| To change | Edit |
+|---|---|
+| Search terms and page limits | `notebooks/01_ingest_adzuna.py` |
+| Job title rules | `ORDER` and its patterns in `notebooks/03_silver_clean.py`; add an example to `CASES` |
+| Skills | `src/skills_dictionary.py` **and** the copy in `notebooks/04_skills_extract.py` |
+| Role names, colours and brand group; skill names | `docs/app.js` |
 
-- **`created` is the aggregator's date**, possibly when it indexed the posting rather than when the employer published it.
-- **Descriptions are capped at 500 characters** and 99.6% are truncated. Tool counts measure *mentioned in the title or opening paragraph* - a floor, not a requirement rate. The window is identical for every posting, so comparing tools holds; absolute rates do not.
-- **AI counts are a floor**, for the reason in the scope table. The dropped share is printed on every run of `03_silver_clean.py`; if it climbs, the six rules are going stale.
-- **A posting in the browser is not necessarily open.** It was live at the last refresh. Nothing re-checks whether it has since been filled or withdrawn.
-- **There is no remote or on-site distinction.** The aggregator returns a single city per listing and no remote flag, so the pipeline cannot tell a remote job from an on-site one.
-- **There is no remote or on-site distinction.** This means, that jobs that are listed in more than one city, are also displayed in more than one city. I thought about putting up a threshold number, but the inflation is fairly minimal so I left it like this.
+If you add or rename a role, update both notebook 03 and `docs/app.js`. The dashboard hides roles it does not recognise.
 
+## Run it
 
-## Running it yourself
+**View the dashboard:**
 
-1. Get an `app_id` and `app_key` from `developer.adzuna.com`.
-2. Create a Databricks workspace (Free Edition is enough) and run `notebooks/setup_uc.py` to create the catalog, schemas and volumes.
-3. Put credentials in the `conf` volume, outside this repo:
-
-```python
-pathlib.Path("/Volumes/jobs/bronze/conf/adzuna.json").write_text(
-    json.dumps({"app_id": "...", "app_key": "..."}))
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-4. Import `notebooks/` and run 01 to 06 in order.
-5. Chain them into a daily Databricks Workflow-
+Then open http://localhost:8000.
 
+**Run the tests:**
+
+```bash
+pip install pytest==8.2.0
+pytest tests/ -v
+```
+
+**Run the pipeline in Databricks:**
+
+1. Get an `app_id` and `app_key` from [developer.adzuna.com](https://developer.adzuna.com).
+2. Add this repo as a Databricks Git folder and run `notebooks/setup_uc.py`.
+3. Upload these files to `/Volumes/jobs/bronze/conf/`. Never commit them:
+   - `adzuna.json`: `{"app_id": "...", "app_key": "..."}`
+   - `github.json`: `{"token": "...", "repo": "owner/repo"}`. Only notebook 06 needs this. Use a token limited to one repo, with **Contents: Read and write**.
+4. Check your Adzuna request limit. A full run can make up to 1,410 successful search requests, plus 3 connection checks and any retries.
+5. Run notebooks 01 to 05 in order, and check the excluded titles listed in 03.
+6. Run 06 to publish. **It commits directly to the repo's default branch.**
+
+Notebook 05 needs more than 500 jobs. For a small test, stop after 04.
+
+## Limitations
+
+- **Brand shares do not describe the whole market.** Brand searches go deeper than wider marketing searches, and both have page limits. Brand roles can look more common than they are. Notebook 01 lists the searches that reached their limit.
+- **Jobs are sorted by title only.** Unusual titles can be missed or put in the wrong group.
+- **Skill counts show mentions, not requirements.** Adzuna shortens job descriptions, so skills named later are missed.
+- **Dates come from Adzuna** and may differ from the employer's posting date.
+- **Listed jobs may already be closed.** They were in the search results at the last run.
+- **Jobs in several cities can be counted more than once.** There is no remote-work filter.
 
 ## Tech stack
 
@@ -119,10 +105,8 @@ pathlib.Path("/Volumes/jobs/bronze/conf/adzuna.json").write_text(
 ![JavaScript](https://img.shields.io/badge/Vanilla_JS-221F1A?style=flat-square&logo=javascript&logoColor=E3A23F)
 
 
-## Licence
+## Credits and licence
 
-MIT. The underlying job data belongs to Adzuna and its source boards.
+Based on the [DACH data job market tracker](https://github.com/Chrisinho8/DACH-data-job-market) by Christoph Ruckensteiner.
 
----
-
-<p align="center">Built by <b>Christoph Ruckensteiner</b> · <a href="https://www.linkedin.com/in/cruckensteiner112">LinkedIn</a> · <a href="https://github.com/Chrisinho8">GitHub</a></p>
+MIT, see [LICENSE](LICENSE). The job data belongs to Adzuna and its source boards and is not covered by this licence.

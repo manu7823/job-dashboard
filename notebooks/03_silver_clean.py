@@ -6,8 +6,8 @@
 # COMMAND ----------
 
 CAT      = "jobs"
-BRONZE   = f"{CAT}.bronze"
-SILVER   = f"{CAT}.silver"
+BRONZE   = f"{CAT}.marketing_bronze"
+SILVER   = f"{CAT}.marketing_silver"
 
 from pyspark.sql import functions as F, Window
 import datetime
@@ -58,140 +58,200 @@ a3 = F.expr("try_element_at(location.area, 3)")
 # COMMAND ----------
 
 # MAGIC %md ## Classification patterns
+# MAGIC Matched against folded titles: lower case, with ae/oe/ue/ss for
+# MAGIC umlauts. Python and Spark (Java) both run these strings, so use
+# MAGIC only syntax that both support.
 
 # COMMAND ----------
 
-INVALID = (r"^initiativbewerbung|initiativbewerbung|talentpool|"
+INVALID = (r"initiativbewerbung|talentpool|"
            r"^deine aufgaben|^\"+title|^zum \d|^wachstum durch")
 
-ENTRY = (r"\bausbildung\b|duales? studium|dualer bachelor|"
-         r"\bwerkstudent|werkstudierend|\bpraktikum\b|\bpraktikant|"
+# "intern" alone is also German for "internal", so it only counts at
+# the start of a title or directly before a bracket.
+ENTRY = (r"\bausbildung\b|\bazubi|duales? studium|dualer bachelor|"
+         r"\bwerkstudent|werkstudierend|working student|"
+         r"\bpraktikum\b|\bpraktikant|\binternship\b|^intern\b|"
+         r"\bintern\s*\(|\bvolontariat|\bvolontaer|"
          r"\btrainee\b|traineeprogramm|bachelor thesis|"
          r"master student|studienkolleg|bachelor of science|"
          r"\bdhbw\b|\bhwr\b|b\.\s?a\.\s+in\b|"
          r"^b\.\s?a\.|abschlussarbeit")
 
-DATACENTRE = r"data\s*cent(er|re)|rechenzentrum|\bdceo\b"
+# "Brand" is also the German word for fire.
+FIRE = (r"brandschutz|brandmelde|brandbekaempf|brandsicher|"
+        r"brandverhuet|brandursach|brandinspekt|brandmeister|"
+        r"feuerwehr|vorbeugender brand|"
+        r"\bbrand\W+(?:(?:und|u\.|&)\W*)?"
+        r"(?:explosion|katastroph|einbruch|rauch|arbeitsschutz|"
+        r"waerme|gefahren|sicherheit|wasserschad)")
 
-FINANCE = (r"controlling|\bcontroller\b|finanzen|buchhalt|"
-           r"\bfp&a\b|financial planning|finance transformation|"
-           r"finance\s*&\s*accounting|finance business partner|"
-           r"kaufmaennisch|vertriebscontrolling|"
-           r"finance-consulting|finance solutions|"
-           r"transaction advisory")
+LEGAL = (r"markenrecht|markenanw|markenschutz|trademark|\bip counsel|"
+         r"brand protection|patentanw|rechtsanw")
 
-R_ARCHITECT = r"data\s+[\w\s\-&/]*architect|datenarchitekt"
-R_ANALYTICS_ENG = r"analytics engineer"
-R_ENGINEER = (r"data engineer|dateningenieur|\bbig data\b|"
-              r"data platform|data scraping|data processing|"
-              r"data\s*&\s*ai[\s\-]*engineer|"
-              r"data\s+(migration|integration|pipeline)|"
-              r"datenbankadministrator|database administrator|"
-              r"\bdba\b")
-R_DWH = (r"data warehouse|\bdwh\b|\betl\b|\bdbt\b|sap bw|"
-         r"datasphere|data.?lake|data vault|data modeler|"
-         r"data mesh|business data cloud")
-R_GOVERNANCE = (r"data governance|data quality|data privacy|"
-                r"master data|data steward|data management|"
-                r"data strategy|data protection")
-R_SCIENTIST = r"data scientist|data science"
-R_ANALYST = r"data analyst|datenanalyst|\bbi analyst"
-R_CONSULTANT = (r"data\s*&\s*ai|data and ai|data\s*&\s*analytics|"
-                r"data analytics|data consultant|daten- und "
-                r"prozessanalyse|\bdata expert\b|data insights|"
-                r"\bit\s*&\s*data\b|business data")
-R_BI = (r"\bbi\b|business intelligence|power ?bi|\btableau\b|"
-        r"\bqlik\b|\bcelonis\b|sap analytics|process mining|"
-        r"process intelligence|\bsac\b|reporting analyst|"
-        r"\bjedox\b")
+# Selling or promoting in person, not marketing.
+PROMOTION = (r"brand ambassador|markenbotschaft|\bpromoter|"
+             r"promotion(?:s)?(?:mitarbeit|kraft|job)|"
+             r"verkaeufer|verkaufsberat|"
+             r"sales (?:associate|assistant|advisor)|"
+             r"store manager|filialleit|"
+             r"telemarketing|call[\s\-]?center|network marketing")
 
+FINANCE = r"controlling|\bcontroller\b|buchhalt"
 
-R_GENAI = (r"\bgenai\b|\bgen[\s\-]?ai\b|generative ai|generative ki|"
-           r"\bllms?\b|\bllmops\b|large language model|"
-           r"sprachmodell|foundation model|grundlagenmodell|"
-           r"\brag\b|retrieval[\s\-]augmented|"
-           r"prompt[\s\-]?engineer|agentic|\bai agent|\bki[\s\-]agent|"
-           r"conversational ai|chatbot engineer|"
-           r"\bai[\s\-]native|copilot engineer")
+TECHNICAL = (r"software[\s\-]?(?:engineer|developer|entwickl|architekt)|"
+             r"(?<!business )\bdeveloper\b|\bentwickler|webentwickl|"
+             r"\bengineer\b|"
+             r"data (?:scientist|analyst)|datenanalyst|"
+             r"marketing cloud[\s\-]*(?:consult|architect|admin)")
 
-# Operating and serving models, not building them.
-R_MLOPS = (r"\bmlops\b|\bml[\s\-]?ops\b|\bmodel ops\b|"
-           r"ml[\s\-](platform|infrastructure|infra|engineer[\s\-]platform)|"
-           r"machine learning (platform|infrastructure|infra|operations)|"
-           r"model (serving|deployment|monitoring)|"
-           r"\bai (platform|infrastructure|infra)\b|"
-           r"\bki[\s\-]plattform\b|feature store")
+# Only named design jobs: a bare "designer" would also drop
+# "Brand Manager Designer Fashion".
+DESIGN = (r"(?:graphic|grafik|brand|web|ux|ui|motion|"
+          r"communications?|kommunikations|corporate|visual)"
+          r"[\s\-/]*design(?:er)?\b|"
+          r"\bgrafiker|mediengestalt|art[\s\-]?director")
 
-# Classic ML including deep learning, CV and NLP.
-R_ML = (r"mas?chine\s*learning|\bml[\s\-]?engineer|\bml[\s\-]?ingenieur|"
-        r"maschinelles lernen|deep learning|\bdl engineer\b|"
-        r"reinforcement learning|bestaerkendes lernen|"
-        r"computer vision|bildverarbeitung|bilderkennung|"
-        r"\bnlp\b|natural language processing|"
-        r"sprachverarbeitung|speech recognition|spracherkennung|"
-        r"\bai/ml\b|\bai\s*&\s*ml\b|recommender|"
-        r"predictive model|forecasting engineer")
+# Employer branding is HR work, so it must be tested before any brand
+# rule: "Employer Brand Manager" is not a consumer brand job.
+R_EMPLOYER = (r"employer[\s\-]*brand|arbeitgebermarke|"
+              r"personalmarketing|hochschulmarketing|"
+              r"\b(?:hr|recruiting|recruitment|talent)[\s\-]*marketing")
 
-# People paid to publish or prototype, not to ship a service.
-R_AI_RESEARCH = (r"applied scientist|research scientist|"
-                 r"research engineer|forschungsingenieur|"
-                 r"\bai research|\bki[\s\-]forsch|"
-                 r"machine learning (researcher|scientist)|"
-                 r"\bphd\b.*\b(ai|ml)\b")
+# Building blocks for the brand rules.
+#   _B  the word "brand", but not "multi-brand" (a retail format)
+#   _J  what may join two words: spaces, "&", "/", "und", "and"...
+_B = r"(?<!multi[\s\-])\bbrand(?:s|ing)?\b"
+_J = r"[\s\-/&+,()|:]*(?:(?:and|und|et)\b)?[\s\-/&+,()|:]*"
 
-# Advisory, architecture, strategy and product, not implementation.
-R_AI_CONSULT = (r"\bai\s+(consultant|consulting|architect|advisor|"
-                r"strategy|strateg|transformation|solution|"
-                r"presales|sales engineer|product manager|"
-                r"product owner|governance|ethics|compliance)|"
-                r"\bki[\s\-]?(berater|architekt|strategie|"
-                r"transformation)|"
-                r"artificial intelligence (consultant|architect|"
-                r"strategy|advisor)|"
-                r"(consultant|architect|berater)\s+(fuer\s+)?"
-                r"(ai|ki|artificial intelligence)\b")
+R_BRAND_COMMS = (
+    _B + _J + r"(?:communication|kommunikation|content|campaign|"
+              r"kampagne|storytell|pr\b)|"
+    r"(?:communications?|kommunikation)" + _J + _B + r"|"
+    r"markenkommunikation|\bmarken?\b" + _J + r"kommunikation|"
+    r"kommunikation" + _J + r"\bmarken?\b")
 
+R_BRAND_MARKETING = (
+    _B + _J + r"marketing|marketing\w*\b.{0,30}" + _B + r"|"
+    + _B + _J + r"(?:activation|aktivierung|experience|engagement|"
+                r"partnership|kooperation)|"
+    r"\bbrandmarketing|markenmarketing|markenaktivierung|markenerlebnis|"
+    r"\bmarken?\b" + _J + r"marketing|"
+    r"marketing" + _J + r"\bmarken?\b")
 
-R_AI_ENGINEER = (r"\bai\s*[\-/]?\s*(engineer|developer|entwickler|"
-                 r"specialist|spezialist|expert)|"
-                 r"\bki\s*[\-/]?\s*(engineer|developer|entwickler|"
-                 r"spezialist|experte)|"
-                 r"artificial intelligence engineer|"
-                 r"\bai software engineer\b")
+R_BRAND_STRATEGY = (
+    _B + _J + r"(?:strateg|planner|planning|consult|berat|"
+              r"positioning|positionierung|insight|development)|"
+    r"\bstrateg\w*" + _J + _B + r"|"
+    r"markenstrateg|markenberat|markenentwickl|markenpositionier")
 
-# Last resort. Mentions AI, tells you nothing else. Published as its
-# own family so the reader can see how large it is.
-R_AI_OTHER = (r"\bai\b|\bki\b|artificial intelligence|"
-              r"kuenstliche intelligenz")
+# The second half covers "Head of Brand" and "Manager Brand". It skips
+# sales titles, so "Area Sales Manager Brand X" is not a brand job.
+R_BRAND_MGMT = (
+    _B + _J + r"(?:(?:product|produkt|portfolio|category|equity|"
+              r"project|projekt|operations|growth|creative|"
+              r"digital|global|senior|junior)" + _J + r")?"
+    r"(?:manag|lead\b|director|direktor|head\b|owner|specialist|"
+    r"spezialist|coordinator|koordinator|executive|referent|"
+    r"expert|officer|assistant|assistenz|leit)|"
+    r"^(?!.*(?:\bsales\b|vertrieb|account manager)).*"
+    r"\b(?:head|director|direktor|leit\w*|manager\w*|vp|referent\w*|"
+    r"lead)\b(?:[\s\-,/|:(]+(?:of|for|fuer|the|global|der|die))*"
+    r"[\s\-,/|:(]+(?:" + _B + r"|marke\b)|"
+    r"\bbrandmanag|markenmanag|markenfuehr|markenverantwort|markenleit|"
+    r"markenreferent|"
+    r"\bchef(?:fe)? de marque|"
+    r"responsable\s+(?:de\s+)?(?:la\s+)?marque")
+
+R_PRODUCT = r"product[\s\-]*marketing|produktmarketing"
+R_TRADE = (r"(?:trade|shopper|retail|channel|pos|category)"
+           r"[\s\-]*marketing|handelsmarketing|verkaufsfoerderung")
+R_PERFORMANCE = (r"performance[\s\-]*market|growth[\s\-]*market|"
+                 r"paid[\s\-]*(?:media|social|search|ads)|"
+                 r"\bsea\b|\bppc\b|google ads|programmatic|affiliate|"
+                 r"media[\s\-]*(?:buyer|planner)|mediaplan")
+R_SOCIAL = (r"social[\s\-]*media|community[\s\-]*manag|influencer|"
+            r"creator[\s\-]*(?:manag|partner|market)|tiktok")
+R_CONTENT = (r"content[\s\-]*(?:market|manag|creat|strateg|"
+             r"specialist|spezialist|lead|editor)|"
+             r"\bseo\b|copywriter|\btexter|werbetexter|online-?redakt")
+R_CRM = (r"\bcrm[\s\-]*(?:market|manag|campaign|kampagn|specialist|"
+         r"spezialist|lead)|"
+         r"(?:e[\s\-]?mail|newsletter|lifecycle|retention|loyalty)"
+         r"[\s\-]*(?:market|manag)|marketing[\s\-]*automation")
+R_EVENT = (r"(?:event|messe|live)[\s\-]*marketing|"
+           r"marketing\w*\b.{0,20}\bevents?\b|"
+           r"\bevents?\b.{0,20}marketing")
+R_DIGITAL = (r"(?:digital|online|e[\s\-]?commerce|internet)"
+             r"[\s\-]*marketing")
+# Any other marketing title. Tested before communications, so
+# "Marketing & Communications Manager" counts as marketing.
+R_MARKETING = (r"marketing|\bcmo\b|werbeleit|kampagnenmanag|"
+               r"campaign manager")
+R_COMMS = (r"unternehmenskommunikation|corporate communication|"
+           r"public relations|pressesprech|pressereferent|"
+           r"\bpr[\s\-]*(?:manag|referent|berat|consult|specialist|"
+           r"lead)|"
+           r"(?<!unified )\bcommunications?[\s\-]*(?:manager|"
+           r"specialist|lead\b|officer|director|consultant|expert)|"
+           r"kommunikations(?:manag|referent|leit|berat|spezialist)|"
+           r"\b(?:referent\w*|manager\w*|leit\w*|head)\W+"
+           r"(?:of\s+|fuer\s+)?"
+           r"(?:(?:interne|externe)[\s/&]+(?:und\s+)?)*"
+           r"(?:kommunikation|communications?)\b")
+
+# The order is the classifier: the first matching rule wins. The Spark
+# column below is built from this list, so there is nothing to mirror.
+ORDER = [
+    # removed
+    ("invalid", INVALID), ("entry programme", ENTRY),
+    ("fire safety", FIRE), ("trademark / legal", LEGAL),
+    ("sales / promotion", PROMOTION), ("finance", FINANCE),
+    ("technical / data", TECHNICAL), ("design", DESIGN),
+    # HR, so ahead of the brand rules
+    ("employer branding", R_EMPLOYER),
+    # brand
+    ("brand communications", R_BRAND_COMMS),
+    ("brand marketing", R_BRAND_MARKETING),
+    ("brand strategy", R_BRAND_STRATEGY),
+    ("brand management", R_BRAND_MGMT),
+    # wider marketing, most specific first
+    ("product marketing", R_PRODUCT),
+    ("trade marketing", R_TRADE),
+    ("performance marketing", R_PERFORMANCE),
+    ("social media", R_SOCIAL),
+    ("content / seo", R_CONTENT),
+    ("crm / email", R_CRM),
+    ("event marketing", R_EVENT),
+    ("digital marketing", R_DIGITAL),
+    ("marketing management", R_MARKETING),
+    ("communications / pr", R_COMMS),
+]
+
+# Order here is the order the site should show them in.
+BRAND_FAMILIES = ["brand management", "brand marketing",
+                  "brand strategy", "brand communications"]
+
+MARKETING_FAMILIES = ["marketing management", "product marketing",
+                      "trade marketing", "performance marketing",
+                      "digital marketing", "content / seo",
+                      "social media", "crm / email",
+                      "communications / pr", "event marketing",
+                      "employer branding"]
+
+KEEP = BRAND_FAMILIES + MARKETING_FAMILIES
 
 # COMMAND ----------
 
 # MAGIC %md
 # MAGIC ## Classifier tests
-# MAGIC The seven AI rules overlap by design, so the *order* is the
-# MAGIC classifier. Ordering bugs are silent: a title still lands
-# MAGIC somewhere, just in the wrong family. These run in plain Python
-# MAGIC against the same regex strings Spark uses, and fail the notebook
-# MAGIC before anything is written.
+# MAGIC Ordering bugs are silent: a title still lands somewhere, just in
+# MAGIC the wrong family. These run before anything is written.
+# MAGIC `tests/test_classifier.py` runs this same cell in CI.
 
 # COMMAND ----------
 
 import re as _re
-
-_ORDER = [
-    ("invalid", INVALID), ("entry programme", ENTRY),
-    ("data centre", DATACENTRE), ("finance", FINANCE),
-    ("data architect", R_ARCHITECT),
-    ("analytics engineer", R_ANALYTICS_ENG),
-    ("data engineer", R_ENGINEER), ("dwh / etl", R_DWH),
-    ("data governance", R_GOVERNANCE),
-    ("data scientist", R_SCIENTIST), ("data analyst", R_ANALYST),
-    ("data consultant", R_CONSULTANT), ("bi developer", R_BI),
-    ("ai research", R_AI_RESEARCH), ("genai / llm", R_GENAI),
-    ("mlops", R_MLOPS), ("ml engineer", R_ML),
-    ("ai consultant", R_AI_CONSULT), ("ai engineer", R_AI_ENGINEER),
-    ("ai (other)", R_AI_OTHER),
-]
 
 
 def _fold(s):
@@ -202,67 +262,110 @@ def _fold(s):
 
 
 def classify(title):
-    """Mirror of the F.when() chain below. If you edit one, edit both."""
     n = _fold(title)
-    for fam, rx in _ORDER:
+    for fam, rx in ORDER:
         if _re.search(rx, n):
             return fam
     return "other"
 
 
 CASES = [
-    ("Machine Learning Engineer (m/w/d)",    "ml engineer"),
-    ("Senior ML Engineer - Computer Vision", "ml engineer"),
-    ("Deep Learning Engineer",               "ml engineer"),
-    ("NLP Engineer",                         "ml engineer"),
-    ("MLOps Engineer",                       "mlops"),
-    ("ML Platform Engineer (f/m/x)",         "mlops"),
-    ("Model Deployment Engineer",            "mlops"),
-    ("GenAI Engineer",                       "genai / llm"),
-    ("LLM Engineer / RAG Specialist",        "genai / llm"),
-    ("Prompt Engineer (Remote)",             "genai / llm"),
-    ("Agentic AI Developer",                 "genai / llm"),
-    ("Generative KI Spezialist",             "genai / llm"),
-    ("Applied Scientist, Machine Learning",  "ai research"),
-    ("AI Research Engineer",                 "ai research"),
-    ("Research Scientist Deep Learning",     "ai research"),
-    ("AI Consultant (m/w/d)",                "ai consultant"),
-    ("KI-Berater Digitalisierung",           "ai consultant"),
-    ("AI Solution Architect",                "ai consultant"),
-    ("AI Product Manager",                   "ai consultant"),
-    ("AI Engineer",                          "ai engineer"),
-    ("KI-Entwickler (m/w/d)",                "ai engineer"),
-    ("Artificial Intelligence Engineer",     "ai engineer"),
-    ("AI Specialist",                        "ai engineer"),
-    # the vague bucket: these are the ones that used to inflate ai / ml
-    ("Software Engineer with AI focus",      "ai (other)"),
-    ("Projektmanager KI",                    "ai (other)"),
-    ("Fullstack Developer (AI Startup)",     "ai (other)"),
-    # data still beats AI
-    ("Data & AI Consultant",                 "data consultant"),
-    ("Data Engineer AI Platform",            "data engineer"),
-    ("Data Scientist NLP",                   "data scientist"),
-    ("Senior Data Analyst",                  "data analyst"),
-    ("Business Intelligence Developer",      "bi developer"),
-    ("Analytics Engineer",                   "analytics engineer"),
-    # excludes still beat everything
-    ("Werkstudent AI Engineering",           "entry programme"),
-    ("Controlling Specialist AI",            "finance"),
-    ("Rechenzentrum Techniker",              "data centre"),
-    ("Versicherungsagent",                   "other"),
+    # brand
+    ("Brand Manager (m/w/d)",                    "brand management"),
+    ("Junior Brand Manager:in FMCG",             "brand management"),
+    ("Senior Brand & Product Manager",           "brand management"),
+    ("Brand Manager Designer Fashion",           "brand management"),
+    ("Brandmanager (m/w/d)",                     "brand management"),
+    ("Brand Growth Manager",                     "brand management"),
+    ("Head of Brand",                            "brand management"),
+    ("Director, Global Brand",                   "brand management"),
+    ("Markenmanager*in",                         "brand management"),
+    ("Leiter Markenführung",                     "brand management"),
+    ("Referent Marke (m/w/d)",                   "brand management"),
+    ("Cheffe de marque",                         "brand management"),
+    ("Brand Marketing Manager",                  "brand marketing"),
+    ("Brand & Marketing Manager",                "brand marketing"),
+    ("Marketing Manager Brand (m/w/d)",          "brand marketing"),
+    ("Referent Marketing und Marke",             "brand marketing"),
+    ("Brandmarketing Manager",                   "brand marketing"),
+    ("Brand Activation Manager",                 "brand marketing"),
+    ("Brand Strategist",                         "brand strategy"),
+    ("Markenstratege (m/w/d)",                   "brand strategy"),
+    ("Consultant Strategy & Brand",              "brand strategy"),
+    ("Brand Communications Manager",             "brand communications"),
+    ("Manager Marke und Kommunikation",          "brand communications"),
+    ("Referent Markenkommunikation",             "brand communications"),
+    # employer branding is HR, not brand
+    ("Employer Branding Manager",                "employer branding"),
+    ("Employer Brand Manager (m/w/d)",           "employer branding"),
+    ("Spezialist Personalmarketing",             "employer branding"),
+    # wider marketing
+    ("Product Marketing Manager",                "product marketing"),
+    ("Trade Marketing Manager",                  "trade marketing"),
+    ("Shopper-Marketing Manager",                "trade marketing"),
+    ("Performance Marketing Manager",            "performance marketing"),
+    ("SEO/SEA Manager",                          "performance marketing"),
+    ("Social Media Manager (m/w/d)",             "social media"),
+    ("Content Marketing Manager",                "content / seo"),
+    ("CRM Manager",                              "crm / email"),
+    ("E-Mail-Marketing Manager",                 "crm / email"),
+    ("Event Marketing Manager",                  "event marketing"),
+    ("Online Marketing Manager",                 "digital marketing"),
+    ("Marketingleiter (m/w/d)",                  "marketing management"),
+    ("Sales & Marketing Manager",                "marketing management"),
+    ("Kaufmännischer Mitarbeiter Marketing",     "marketing management"),
+    ("Marketing & Communications Manager",       "marketing management"),
+    ("Marketing Manager Multi-Brand Retail",     "marketing management"),
+    ("Marketing Manager Software",               "marketing management"),
+    ("Referent Unternehmenskommunikation",       "communications / pr"),
+    ("Referent interne Kommunikation",           "communications / pr"),
+    ("Leiter interne/externe Kommunikation",     "communications / pr"),
+    ("PR Manager",                               "communications / pr"),
+    # "Brand" meaning fire
+    ("Brandschutzbeauftragter (m/w/d)",          "fire safety"),
+    ("Projektleiter Brandmeldetechnik",          "fire safety"),
+    ("Fachplaner Brand- und Explosionsschutz",   "fire safety"),
+    ("Manager Brand- und Katastrophenschutz",    "fire safety"),
+    ("Techniker Brand-/Einbruchmeldetechnik",    "fire safety"),
+    # other exclusions
+    ("Werkstudent Brand Marketing",              "entry programme"),
+    ("Marketing Intern (m/f/d)",                 "entry programme"),
+    ("Brand Management Internship",              "entry programme"),
+    ("Brand Ambassador",                         "sales / promotion"),
+    ("Brand Store Manager",                      "sales / promotion"),
+    ("Mitarbeiter Telemarketing",                "sales / promotion"),
+    ("Brand Protection Manager",                 "trademark / legal"),
+    ("Rechtsanwalt Markenrecht",                 "trademark / legal"),
+    ("Marketing Controller",                     "finance"),
+    ("Data Analyst Marketing",                   "technical / data"),
+    ("Brand Designer",                           "design"),
+    ("Area Sales Manager Brand Retail",          "other"),
+    ("Brand Sales Manager",                      "other"),
+    ("Manager Unified Communications",           "other"),
+    ("Telecommunications Manager",               "other"),
+    # the old tracker's main role must stay out
+    ("Data Engineer",                            "technical / data"),
 ]
 
 fails = [(t, classify(t), e) for t, e in CASES if classify(t) != e]
 for t, got, exp in fails:
     print(f"FAIL  {t!r} -> {got}, expected {exp}")
 print(f"{len(CASES) - len(fails)}/{len(CASES)} classifier tests passed")
-assert not fails, "classifier ordering is wrong, fix it before writing"
+assert not fails, "classifier is wrong, fix it before writing"
 
 # COMMAND ----------
 
 # MAGIC %md ## Parse and classify
 
 # COMMAND ----------
+
+# One F.when() per rule, in ORDER, so Spark and classify() cannot drift.
+role_family = None
+for _fam, _rx in ORDER:
+    _hit = F.col("title_norm").rlike(_rx)
+    role_family = (F.when(_hit, _fam) if role_family is None
+                   else role_family.when(_hit, _fam))
+role_family = role_family.otherwise("other")
 
 CITY_STATES = ["berlin", "hamburg", "bremen", "wien",
                "basel-stadt", "genf", "geneve", "geneva"]
@@ -339,64 +442,23 @@ s = (b
     .withColumn("seniority",
         F.when(F.col("title_norm").rlike(
             r"\b(senior|sr\.?|lead|principal|head|director|"
-            r"staff|chief|\bvp\b)\b"), "senior")
+            r"staff|chief|vp|cmo|leiter|leiterin|leitung)\b|"
+            r"(marketing|kommunikations|marken|bereichs|abteilungs|"
+            r"team)leit"), "senior")
          .when(F.col("title_norm").rlike(
             r"\b(junior|jr\.?|entry|graduate|absolvent|"
             r"einsteiger|associate)\b"), "junior")
          .otherwise("mid"))
 
-  
-    # Order:
-    #   1. junk        -> invalid
-    #   2. hard excludes that must beat every positive rule
-    #   3. data families, most specific first
-    #   4. AI families, most specific first, vague catch-all last
-    #   5. anything left -> other
-    .withColumn("role_family",
-        F.when(F.col("title_norm").rlike(INVALID), "invalid")
+    # Rules and their order: see ORDER above.
+    .withColumn("role_family", role_family)
 
-         .when(F.col("title_norm").rlike(ENTRY), "entry programme")
-         .when(F.col("title_norm").rlike(DATACENTRE), "data centre")
-         .when(F.col("title_norm").rlike(FINANCE), "finance")
-
-         .when(F.col("title_norm").rlike(R_ARCHITECT),
-               "data architect")
-         .when(F.col("title_norm").rlike(R_ANALYTICS_ENG),
-               "analytics engineer")
-         .when(F.col("title_norm").rlike(R_ENGINEER),
-               "data engineer")
-         .when(F.col("title_norm").rlike(R_DWH), "dwh / etl")
-         .when(F.col("title_norm").rlike(R_GOVERNANCE),
-               "data governance")
-         .when(F.col("title_norm").rlike(R_SCIENTIST),
-               "data scientist")
-         .when(F.col("title_norm").rlike(R_ANALYST), "data analyst")
-         .when(F.col("title_norm").rlike(R_CONSULTANT),
-               "data consultant")
-         .when(F.col("title_norm").rlike(R_BI), "bi developer")
-
-     
-         .when(F.col("title_norm").rlike(R_AI_RESEARCH), "ai research")
-         .when(F.col("title_norm").rlike(R_GENAI), "genai / llm")
-         .when(F.col("title_norm").rlike(R_MLOPS), "mlops")
-         .when(F.col("title_norm").rlike(R_ML), "ml engineer")
-         .when(F.col("title_norm").rlike(R_AI_CONSULT), "ai consultant")
-         .when(F.col("title_norm").rlike(R_AI_ENGINEER), "ai engineer")
-         .when(F.col("title_norm").rlike(R_AI_OTHER), "ai (other)")
-
-         .otherwise("other"))
-
-    # Coarse grouping, so a chart can still show "all AI" in one bar
-    # without anyone having to hardcode the seven names again.
+    # Coarse grouping, so a chart can show "all brand" in one bar
+    # without hardcoding the family names again.
     .withColumn("role_group",
-        F.when(F.col("role_family").isin(
-            "genai / llm", "mlops", "ml engineer", "ai research",
-            "ai consultant", "ai engineer", "ai (other)"), "ai")
-         .when(F.col("role_family").isin(
-            "data engineer", "data analyst", "data scientist",
-            "data architect", "analytics engineer", "dwh / etl",
-            "data governance", "data consultant", "bi developer"),
-            "data")
+        F.when(F.col("role_family").isin(*BRAND_FAMILIES), "brand")
+         .when(F.col("role_family").isin(*MARKETING_FAMILIES),
+               "marketing")
          .otherwise("excluded"))
 
     .withColumn("gendered_tag",
@@ -491,26 +553,10 @@ print(f"quarantined     : {quarantine.count():,}")
 
 # MAGIC %md
 # MAGIC ## Scope filter
-# MAGIC Everything that is not a data or AI role is removed here, and
+# MAGIC Everything that is not a marketing role is removed here, and
 # MAGIC written to `silver.excluded` so the decision can be audited.
 
 # COMMAND ----------
-
-DATA_FAMILIES = ["data engineer", "data analyst", "data scientist",
-                 "data architect", "analytics engineer", "dwh / etl",
-                 "data governance", "data consultant", "bi developer"]
-
-# Order here is the order the site should show them in.
-# "ai (other)" is absent on purpose: the rule still classifies, but the
-# family is not published, so these rows fall through to `excluded`
-# below. See VAGUE_FAMILY and the drift check further down.
-AI_FAMILIES = ["ai engineer", "genai / llm", "ml engineer", "mlops",
-               "ai consultant", "ai research"]
-
-VAGUE_FAMILY = "ai (other)"
-
-KEEP = DATA_FAMILIES + AI_FAMILIES
-
 
 MAX_AGE_DAYS = 365
 
@@ -532,7 +578,7 @@ n_stale = stale.count()
 n_drop  = off_scope.count()
 n_all   = n_keep + n_stale + n_drop
 
-print(f"kept        : {n_keep:,} live data and AI roles")
+print(f"kept        : {n_keep:,} live marketing roles")
 print(f"out of scope: {n_drop:,} ({n_drop / n_all:.1%})")
 print(f"stale >{MAX_AGE_DAYS}d : {n_stale:,} ({n_stale / n_all:.1%})")
 print()
@@ -549,33 +595,28 @@ display(excluded.groupBy("exclude_reason", "role_family").count()
 
 # COMMAND ----------
 
-ai = clean.filter(F.col("role_group") == "ai")
+# MAGIC %md
+# MAGIC ### Brand coverage, and what the rules left out
+# MAGIC Read the second table after every rule change. It lists titles
+# MAGIC that mention a brand or marketing but were not published. If a
+# MAGIC real job shows up, add it to `CASES` and fix the rule.
 
+# COMMAND ----------
 
-vague_rows = excluded.filter(
-    (F.col("role_family") == VAGUE_FAMILY)
-    & (F.col("age_days") <= MAX_AGE_DAYS))
+n_brand = clean.filter(F.col("role_group") == "brand").count()
+print(f"brand roles : {n_brand:,} of {n_keep:,} "
+      f"({n_brand / max(n_keep, 1):.1%})")
 
-n_ai, vague = ai.count(), vague_rows.count()
-n_mentions = n_ai + vague
+display(clean.groupBy("role_group", "role_family").count()
+             .orderBy("role_group", F.desc("count")))
 
-display(ai.groupBy("role_family")
-          .count()
-          .withColumn("pct_of_published_ai",
-                      F.round(100.0 * F.col("count") / max(n_ai, 1), 1))
-          .orderBy(F.desc("count")))
+near_miss = off_scope.filter(
+    F.col("title_norm").rlike(r"brand|\bmarken?|marketing")
+    & ~F.col("role_family").isin("fire safety", "entry programme"))
 
-print(f"AI titles seen     : {n_mentions:,}")
-print(f"published (6 fams) : {n_ai:,} "
-      f"({n_ai/max(n_mentions,1):.1%})")
-print(f"dropped as vague   : {vague:,} "
-      f"({vague/max(n_mentions,1):.1%})  -> silver.excluded")
-if vague / max(n_mentions, 1) > 0.35:
-    print("  <-- too vague. Widen the specific rules before "
-          "publishing per-family findings.")
-
-display(vague_rows.select("title_raw", "company")
-                  .orderBy(F.rand()).limit(15))
+print(f"brand or marketing titles left out: {near_miss.count():,}")
+display(near_miss.select("role_family", "title_raw", "company")
+                 .orderBy("role_family", "title_raw").limit(200))
 
 # COMMAND ----------
 

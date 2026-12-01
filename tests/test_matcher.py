@@ -1,50 +1,66 @@
-
-import sys
+import ast
 import pathlib
+import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "src"))
+ROOT = pathlib.Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT / "src"))
 
-from matcher import extract, evaluate      
-
-def test_sql_not_matched_inside_postgresql():
-    assert extract("We use PostgreSQL daily") == ["postgres"]
-
-
-def test_sql_not_matched_inside_mysql():
-    assert extract("Legacy stack on MySQL") == ["mysql"]
+from matcher import evaluate, extract
+from skills_dictionary import SKILLS
 
 
-def test_java_not_matched_inside_javascript():
-    assert "java" not in extract("Strong JavaScript skills required")
+def test_notebook_dictionary_matches_src():
+    text = (ROOT / "notebooks" / "04_skills_extract.py").read_text(
+        encoding="utf-8")
+    found = [ast.literal_eval(node.value)
+             for node in ast.parse(text).body
+             if isinstance(node, ast.Assign)
+             and node.targets[0].id == "SKILLS"]
+    assert found == [SKILLS]
 
 
-def test_java_still_matched_on_its_own():
-    assert "java" in extract("Java and Scala experience")
+def test_brand_skills_english():
+    txt = "Own our brand strategy and raise brand awareness"
+    assert set(extract(txt)) == {"brand_strategy", "brand_awareness"}
 
 
-def test_r_not_matched_in_a_name():
-    assert "r_lang" not in extract("Contact R. Mueller for details")
+def test_brand_skills_german_with_and_without_umlaut():
+    assert extract("Erfahrung in der Markenführung") == ["brand_management"]
+    assert extract("Erfahrung in der Markenfuehrung") == ["brand_management"]
 
 
-def test_r_matched_with_tech_context():
-    assert "r_lang" in extract("Sprachen: Python, R, SQL")
+def test_fire_safety_is_not_a_brand_skill():
+    assert extract("Brandschutz und Brandmeldeanlagen") == []
+
+
+def test_seo_and_sea_are_separate():
+    assert set(extract("Erfahrung mit SEO/SEA")) == {"seo", "sea"}
+
+
+def test_the_ocean_is_not_sea():
+    assert "sea" not in extract("Our office by the sea")
+
+
+def test_excel_the_verb_is_not_a_tool():
+    assert "excel" not in extract("You excel in a fast-paced team")
+
+
+def test_excel_the_tool_is_matched():
+    assert extract("Sicher in MS Excel") == ["excel"]
+
+
+def test_content_marketing_is_not_cms():
+    assert extract("Content Marketing") == ["content_marketing"]
 
 
 def test_german_posting():
-    txt = "Kenntnisse in Python und Erfahrung mit Apache Spark"
-    assert set(extract(txt)) == {"python", "spark"}
+    txt = ("Für diese Rolle bringst du Erfahrung mit HubSpot, Canva "
+           "und Google Analytics mit")
+    assert set(extract(txt)) == {"hubspot", "canva", "google_analytics"}
 
 
-def test_german_real_snippet():
-    txt = ("Technisch betreiben wir zwei Generationen parallel: ein "
-           "ueber Jahre gewachsenes, hochbelastetes Kernsystem "
-           "(PHP / MySQL) und einen modernen Node-Stack")
-    assert set(extract(txt)) == {"php", "mysql"}
-
-
-def test_umlauts_do_not_break_matching():
-    txt = "Für diese Rolle brauchst du Erfahrung mit Databricks"
-    assert "databricks" in extract(txt)
+def test_generative_ki_inflected():
+    assert extract("Erfahrung mit generativer KI") == ["genai"]
 
 
 def test_empty_input():
@@ -53,25 +69,23 @@ def test_empty_input():
 
 
 def test_no_duplicates_returned():
-    txt = "Python, python, PYTHON everywhere"
-    assert extract(txt).count("python") == 1
+    assert extract("Canva, canva, CANVA").count("canva") == 1
 
 
 def test_result_is_sorted():
-    out = extract("Spark, Airflow, Python")
+    out = extract("TikTok, Canva, HubSpot")
     assert out == sorted(out)
 
 
 def test_evaluate_perfect_score():
-    rows = [{"description": "We use Python and Spark",
-             "skills_true": "python;spark"}]
+    rows = [{"description": "We use HubSpot and Canva",
+             "skills_true": "hubspot;canva"}]
     r = evaluate(rows)
     assert r["precision"] == 1.0
     assert r["recall"] == 1.0
 
 
 def test_evaluate_catches_a_miss():
-    rows = [{"description": "We use Python",
-             "skills_true": "python;spark"}]
-    r = evaluate(rows)
-    assert r["recall"] < 1.0
+    rows = [{"description": "We use HubSpot",
+             "skills_true": "hubspot;canva"}]
+    assert evaluate(rows)["recall"] < 1.0

@@ -13,11 +13,6 @@ PATTERNS = sorted(
 COMPILED = [(skill, re.compile(alias, re.I))
             for skill, alias in PATTERNS]
 
-R_CONTEXT = re.compile(
-    r"(python|sql|statist|analys|sprachen|languages|matlab|sas)",
-    re.I)
-
-
 def extract(text):
     if not text:
         return []
@@ -28,9 +23,6 @@ def extract(text):
     for skill, rx in COMPILED:
         m = rx.search(remaining)
         if not m:
-            continue
-
-        if skill == "r_lang" and not R_CONTEXT.search(text):
             continue
 
         found.append(skill)

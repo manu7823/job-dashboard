@@ -23,7 +23,7 @@
 # COMMAND ----------
 
 CAT    = "jobs"
-SILVER = f"{CAT}.silver"
+SILVER = f"{CAT}.marketing_silver"
 
 from pyspark.sql import functions as F
 from pyspark.sql.types import ArrayType, StringType
@@ -32,218 +32,128 @@ import re
 # COMMAND ----------
 
 # MAGIC %md ## The dictionary
-# MAGIC
+# MAGIC A copy of `src/skills_dictionary.py`. Edit both:
+# MAGIC `tests/test_matcher.py` fails if they differ.
 
 # COMMAND ----------
 
 SKILLS = {
- "sql":        {"cat": "language",   "aliases": [r"\bsql\b"]},
- "python":     {"cat": "language",   "aliases": [r"\bpython\b"]},
- "scala":      {"cat": "language",   "aliases": [r"\bscala\b"]},
- "java":       {"cat": "language",   "aliases": [r"\bjava\b(?!script)"]},
- "javascript": {"cat": "language",   "aliases": [r"\bjavascript\b",
-                                                 r"\btypescript\b"]},
- "php":        {"cat": "language",   "aliases": [r"\bphp\b"]},
- "r_lang":     {"cat": "language",   "aliases": [
-                    r"(?<=[ ,/(])r(?=[ ,/)])"]},
+ # brand
+ "brand_strategy":   {"cat": "brand", "aliases": [
+     r"\bbrand[\s\-]strateg\w*", r"\bmarkenstrateg\w*"]},
+ "brand_management": {"cat": "brand", "aliases": [
+     r"\bbrand[\s\-]management\b", r"\bmarkenf(?:ü|ue)hrung\b",
+     r"\bmarkenmanagement\b"]},
+ "brand_positioning": {"cat": "brand", "aliases": [
+     r"\bbrand[\s\-]positioning\b", r"\bmarkenpositionierung\b"]},
+ "brand_identity":   {"cat": "brand", "aliases": [
+     r"\bbrand[\s\-]identity\b", r"\bmarkenidentit(?:ä|ae)t\b",
+     r"\bcorporate[\s\-](?:identity|design)\b"]},
+ "brand_awareness":  {"cat": "brand", "aliases": [
+     r"\bbrand[\s\-]awareness\b", r"\bmarkenbekanntheit\b"]},
+ "brand_activation": {"cat": "brand", "aliases": [
+     r"\bbrand[\s\-](?:activation|experience)s?\b",
+     r"\bmarkenaktivierung\w*", r"\bmarkenerlebnis\w*"]},
+ "brand_comms":      {"cat": "brand", "aliases": [
+     r"\bbrand[\s\-]communications?\b", r"\bmarkenkommunikation\b"]},
+ "storytelling":     {"cat": "brand", "aliases": [
+     r"\bstorytelling\b"]},
 
+ # strategy and research
+ "campaigns":        {"cat": "strategy", "aliases": [
+     r"\bcampaign[\s\-](?:management|planning)\b",
+     r"\bmarketingkampagnen?\b",
+     r"\bkampagnen(?:management|planung|steuerung)\b",
+     r"\b(?:marketing|360[\s°\-]*(?:grad)?)[\s\-](?:campaigns?|kampagnen?)\b"]},
+ "go_to_market":     {"cat": "strategy", "aliases": [
+     r"\bgo[\s\-]to[\s\-]market\b", r"\bgtm[\s\-]strateg\w*",
+     r"\bproduct launch(?:es)?\b", r"\bprodukteinf(?:ü|ue)hrung\w*"]},
+ "market_research":  {"cat": "strategy", "aliases": [
+     r"\bmarket research\b", r"\bmarktforschung\w*",
+     r"\bmarktanalysen?\b"]},
+ "consumer_insights": {"cat": "strategy", "aliases": [
+     r"\b(?:consumer|customer|shopper)[\s\-]insights?\b"]},
+ "budgeting":        {"cat": "strategy", "aliases": [
+     r"\bbudgetverantwortung\b", r"\bbudget(?:planung|steuerung)\b",
+     r"\b(?:marketing[\s\-])?budget (?:management|responsibility)\b"]},
 
- "spark":      {"cat": "processing", "aliases": [r"\bapache spark\b",
-                                                 r"\bpyspark\b",
-                                                 r"\bspark\b"]},
- "hadoop":     {"cat": "legacy",     "aliases": [r"\bhadoop\b",
-                                                 r"\bhdfs\b",
-                                                 r"\bmapreduce\b",
-                                                 r"\bhive\b"]},
- "kafka":      {"cat": "streaming",  "aliases": [r"\bkafka\b"]},
- "flink":      {"cat": "streaming",  "aliases": [r"\bflink\b"]},
+ # channels
+ "social_media":     {"cat": "channel", "aliases": [
+     r"\bsocial[\s\-]?media\b"]},
+ "influencer":       {"cat": "channel", "aliases": [
+     r"\binfluencer\w*"]},
+ "content_marketing": {"cat": "channel", "aliases": [
+     r"\bcontent[\s\-]?marketing\b",
+     r"\bcontent[\s\-]?(?:creation|strateg\w*|erstellung)\b"]},
+ "email_marketing":  {"cat": "channel", "aliases": [
+     r"\be-?mail[\s\-]?marketing\b", r"\bnewsletter\w*"]},
+ "seo":              {"cat": "channel", "aliases": [r"\bseo\b"]},
+ # bare "sea" is also the ocean
+ "sea":              {"cat": "channel", "aliases": [
+     r"(?<=seo/)sea\b", r"(?<=seo / )sea\b", r"(?<=seo & )sea\b",
+     r"(?<=seo, )sea\b", r"(?<=seo und )sea\b",
+     r"(?<=seo and )sea\b",
+     r"\bsea[\s\-](?:manager|kampagnen?|campaigns?)\b",
+     r"\bsearch engine advertising\b",
+     r"\bsuchmaschinenwerbung\b"]},
+ "performance":      {"cat": "channel", "aliases": [
+     r"\bperformance[\s\-]?marketing\b",
+     r"\bpaid[\s\-](?:media|social|search)\b"]},
+ "pr":               {"cat": "channel", "aliases": [
+     r"\bpublic relations\b", r"\bpressearbeit\b",
+     r"(?<![\w.])pr(?=[\s\-](?:arbeit|manager|agentur|strateg))"]},
+ "events":           {"cat": "channel", "aliases": [
+     r"\bevent[\s\-]?(?:marketing|management|planung)\b",
+     r"\bmessen und events\b", r"\btrade shows?\b"]},
+ "trade_marketing":  {"cat": "channel", "aliases": [
+     r"\b(?:trade|shopper)[\s\-]?marketing\b",
+     r"\bhandelsmarketing\b", r"\bpoint of sale\b"]},
+ "retail_media":     {"cat": "channel", "aliases": [
+     r"\bretail[\s\-]media\b"]},
+ "ecommerce":        {"cat": "channel", "aliases": [
+     r"\be-?commerce\b"]},
+ "instagram":        {"cat": "channel", "aliases": [r"\binstagram\b"]},
+ "tiktok":           {"cat": "channel", "aliases": [r"\btik[\s\-]?tok\b"]},
 
+ # tools
+ "crm":              {"cat": "tool", "aliases": [r"\bcrm\b"]},
+ "marketing_automation": {"cat": "tool", "aliases": [
+     r"\bmarketing[\s\-]?automation\b",
+     r"\bmarketing[\s\-]?automatisierung\b"]},
+ "hubspot":          {"cat": "tool", "aliases": [r"\bhubspot\b"]},
+ "salesforce":       {"cat": "tool", "aliases": [r"\bsalesforce\b"]},
+ "mailchimp":        {"cat": "tool", "aliases": [
+     r"\bmailchimp\b", r"\bklaviyo\b", r"\bbrevo\b"]},
+ "google_ads":       {"cat": "tool", "aliases": [
+     r"\bgoogle[\s\-]?ad(?:s|words)\b"]},
+ "meta_ads":         {"cat": "tool", "aliases": [
+     r"\b(?:meta|facebook)[\s\-](?:ads|business)\b"]},
+ "google_analytics": {"cat": "tool", "aliases": [
+     r"\bgoogle[\s\-]analytics\b", r"\bga4\b"]},
+ "adobe_cc":         {"cat": "tool", "aliases": [
+     r"\badobe (?:creative|cc|photoshop|indesign|illustrator)\b",
+     r"\bcreative (?:cloud|suite)\b",
+     r"\bphotoshop\b", r"\bindesign\b"]},
+ "canva":            {"cat": "tool", "aliases": [r"\bcanva\b"]},
+ "figma":            {"cat": "tool", "aliases": [r"\bfigma\b"]},
+ "cms":              {"cat": "tool", "aliases": [
+     r"\bcms\b", r"\bwordpress\b", r"\btypo3\b",
+     r"\bcontent[\s\-]management[\s\-]system\w*"]},
+ "shopify":          {"cat": "tool", "aliases": [
+     r"\bshopify\b", r"\bshopware\b"]},
+ "nielsen":          {"cat": "tool", "aliases": [
+     r"\bnielsen(?:iq)?\b", r"\bcircana\b"]},
+ # bare "excel" is also an English verb
+ "excel":            {"cat": "tool", "aliases": [
+     r"\b(?:ms|microsoft)[\s\-]excel\b",
+     r"\bexcel[\s\-]?(?:kenntnisse|skills)\b"]},
+ "powerpoint":       {"cat": "tool", "aliases": [r"\bpowerpoint\b"]},
 
- "databricks": {"cat": "platform",   "aliases": [r"\bdatabricks\b"]},
- "snowflake":  {"cat": "warehouse",  "aliases": [r"\bsnowflake\b"]},
- "bigquery":   {"cat": "warehouse",  "aliases": [r"\bbigquery\b"]},
- "redshift":   {"cat": "warehouse",  "aliases": [r"\bredshift\b"]},
- "synapse":    {"cat": "warehouse",  "aliases": [r"\bsynapse\b"]},
-
-
- "airflow":    {"cat": "orchestr",   "aliases": [r"\bapache airflow\b",
-                                                 r"\bairflow\b"]},
- "dbt":        {"cat": "transform",  "aliases": [r"\bdbt\b"]},
- "ssis":       {"cat": "legacy",     "aliases": [r"\bssis\b"]},
- "talend":     {"cat": "legacy",     "aliases": [r"\btalend\b"]},
-
-
- "postgres":   {"cat": "database",   "aliases": [r"\bpostgresql\b",
-                                                 r"\bpostgres\b"]},
- "mysql":      {"cat": "database",   "aliases": [r"\bmysql\b"]},
- "mssql":      {"cat": "database",   "aliases": [r"\bsql server\b",
-                                                 r"\bt-sql\b",
-                                                 r"\bms sql\b"]},
- "oracle":     {"cat": "database",   "aliases": [r"\boracle\b"]},
- "mongodb":    {"cat": "database",   "aliases": [r"\bmongodb\b",
-                                                 r"\bmongo\b"]},
- "elastic":    {"cat": "database",   "aliases": [r"\belasticsearch\b"]},
-
-
- "aws":        {"cat": "cloud",      "aliases": [r"\baws\b",
-                                                 r"\bamazon web services\b"]},
- "azure":      {"cat": "cloud",      "aliases": [r"\bazure\b",
-                                                 r"\bdata factory\b"]},
- "gcp":        {"cat": "cloud",      "aliases": [r"\bgcp\b",
-                                                 r"\bgoogle cloud\b"]},
-
-
- "docker":     {"cat": "devops",     "aliases": [r"\bdocker\b"]},
- "kubernetes": {"cat": "devops",     "aliases": [r"\bkubernetes\b",
-                                                 r"\bk8s\b"]},
- "terraform":  {"cat": "devops",     "aliases": [r"\bterraform\b"]},
- "git":        {"cat": "devops",     "aliases": [r"\bgithub\b",
-                                                 r"\bgitlab\b",
-                                                 r"\bgit\b"]},
- "cicd":       {"cat": "devops",     "aliases": [r"\bci/cd\b",
-                                                 r"\bjenkins\b"]},
-
-
- "powerbi":    {"cat": "bi",         "aliases": [r"\bpower ?bi\b"]},
- "tableau":    {"cat": "bi",         "aliases": [r"\btableau\b"]},
- "looker":     {"cat": "bi",         "aliases": [r"\blooker\b"]},
- "qlik":       {"cat": "bi",         "aliases": [r"\bqlik\b"]},
- "excel":      {"cat": "bi",         "aliases": [r"\bexcel\b"]},
-
-
- # --- ML frameworks: how a model gets trained -----------------
- "pytorch":    {"cat": "ml_framework", "aliases": [r"\bpytorch\b"]},
- "tensorflow": {"cat": "ml_framework", "aliases": [r"\btensorflow\b"]},
- "keras":      {"cat": "ml_framework", "aliases": [r"\bkeras\b"]},
- "sklearn":    {"cat": "ml_framework", "aliases": [r"\bscikit-?learn\b",
-                                                   r"\bsklearn\b"]},
- "xgboost":    {"cat": "ml_framework", "aliases": [r"\bxgboost\b",
-                                                   r"\blightgbm\b",
-                                                   r"\bcatboost\b"]},
- "jax":        {"cat": "ml_framework", "aliases": [r"\bjax\b"]},
-
- # --- MLOps: how a model reaches production -------------------
- # Kept separate from ml_framework because these are the skills
- # that separate "trained a model in a notebook" from "runs a
- # model as a service", and that gap is the whole MLOps story.
- "mlflow":     {"cat": "mlops",      "aliases": [r"\bmlflow\b"]},
- "kubeflow":   {"cat": "mlops",      "aliases": [r"\bkubeflow\b"]},
- "sagemaker":  {"cat": "mlops",      "aliases": [r"\bsagemaker\b",
-                                                 r"\bsage maker\b"]},
- "vertexai":   {"cat": "mlops",      "aliases": [r"\bvertex ai\b",
-                                                 r"\bvertex\b"]},
- "azureml":    {"cat": "mlops",      "aliases": [r"\bazure ml\b",
-                                                 r"\bazure machine "
-                                                 r"learning\b",
-                                                 r"\bazure ai foundry\b"]},
- "ray":        {"cat": "mlops",      "aliases": [r"\bray serve\b",
-                                                 r"\bray\.io\b",
-                                                 r"\banyscale\b"]},
- "wandb":      {"cat": "mlops",      "aliases": [r"\bweights ?& ?biases\b",
-                                                 r"\bwandb\b"]},
- "bentoml":    {"cat": "mlops",      "aliases": [r"\bbentoml\b",
-                                                 r"\bseldon\b",
-                                                 r"\btriton\b",
-                                                 r"\bkserve\b"]},
- "featurestore": {"cat": "mlops",    "aliases": [r"\bfeature store\b",
-                                                 r"\bfeast\b",
-                                                 r"\btecton\b"]},
-
- # --- Generative AI -------------------------------------------
- # "llm" and "rag" used to be aliases of one skill, which made it
- # impossible to see whether DACH employers are asking for models
- # or for retrieval on top of them. They are now separate.
- "llm":        {"cat": "genai",      "aliases": [r"\bllms?\b",
-                                                 r"\blarge language "
-                                                 r"models?\b",
-                                                 r"\bsprachmodell\w*\b",
-                                                 r"\bfoundation models?\b"]},
- "genai":      {"cat": "genai",      "aliases": [r"\bgenai\b",
-                                                 r"\bgen[\s\-]?ai\b",
-                                                 r"\bgenerative ai\b",
-                                                 r"\bgenerative ki\b"]},
- "rag":        {"cat": "genai",      "aliases": [r"\bretrieval[\s\-]"
-                                                 r"augmented\w*\b",
-                                                 r"\brag\b"]},
- "ai_agents":  {"cat": "genai",      "aliases": [r"\bagentic\b",
-                                                 r"\bai agents?\b",
-                                                 r"\bki[\s\-]agenten?\b",
-                                                 r"\bmulti[\s\-]agent\b",
-                                                 r"\bmcp\b"]},
- "prompting":  {"cat": "genai",      "aliases": [r"\bprompt[\s\-]?"
-                                                 r"engineer\w*\b",
-                                                 r"\bprompting\b"]},
- "langchain":  {"cat": "genai",      "aliases": [r"\blangchain\b",
-                                                 r"\blanggraph\b",
-                                                 r"\bllama[\s\-]?index\b",
-                                                 r"\bsemantic kernel\b",
-                                                 r"\bhaystack\b"]},
- "huggingface": {"cat": "genai",     "aliases": [r"\bhugging ?face\b",
-                                                 r"\btransformers "
-                                                 r"library\b"]},
- "openai_api": {"cat": "genai",      "aliases": [r"\bopenai\b",
-                                                 r"\bgpt-?[45]\b",
-                                                 r"\banthropic\b",
-                                                 # not bare "Claude":
-                                                 # it is a first name
-                                                 # in Swiss postings
-                                                 r"\bclaude (api|sonnet|"
-                                                 r"opus|code)\b",
-                                                 r"\bazure openai\b",
-                                                 r"\bmistral\b",
-                                                 r"\bgemini\b"]},
- "vectordb":   {"cat": "genai",      "aliases": [r"\bvector (db|"
-                                                 r"database|store)\b",
-                                                 r"\bvektordatenbank\b",
-                                                 r"\bpinecone\b",
-                                                 r"\bweaviate\b",
-                                                 r"\bqdrant\b",
-                                                 r"\bmilvus\b",
-                                                 r"\bchroma\b",
-                                                 r"\bpgvector\b",
-                                                 r"\bfaiss\b"]},
- "finetuning": {"cat": "genai",      "aliases": [r"\bfine[\s\-]?tun\w*\b",
-                                                 # LoRaWAN is an IoT
-                                                 # radio protocol and
-                                                 # shows up in DACH
-                                                 # embedded postings
-                                                 r"\blora\b(?!wan)",
-                                                 r"\bpeft\b",
-                                                 r"\brlhf\b",
-                                                 r"\bembeddings?\b"]},
- "ai_eval":    {"cat": "genai",      "aliases": [r"\bllm[\s\-]?as[\s\-]?"
-                                                 r"a[\s\-]?judge\b",
-                                                 r"\bhallucination\w*\b",
-                                                 r"\bguardrails?\b",
-                                                 r"\bevals?\b",
-                                                 r"\bai safety\b",
-                                                 r"\bai alignment\b"]},
-
- # --- NLP and computer vision ---------------------------------
- "nlp":        {"cat": "nlp_cv",     "aliases": [r"\bnlp\b",
-                                                 r"\bnatural language "
-                                                 r"processing\b",
-                                                 r"\bsprachverarbeitung\b",
-                                                 r"\bspacy\b",
-                                                 r"\bnltk\b"]},
- "cv":         {"cat": "nlp_cv",     "aliases": [r"\bcomputer vision\b",
-                                                 r"\bbildverarbeitung\b",
-                                                 r"\bbilderkennung\b",
-                                                 r"\bopencv\b",
-                                                 r"\byolo\b",
-                                                 r"\bobject detection\b"]},
- "deeplearning": {"cat": "nlp_cv",   "aliases": [r"\bdeep learning\b",
-                                                 r"\bneural network\w*\b",
-                                                 r"\bneuronale netze\b",
-                                                 r"\btransformer\b",
-                                                 r"\bdiffusion model\w*\b"]},
-
-
- "sap":        {"cat": "enterprise", "aliases": [r"\bsap\b"]},
- "etl":        {"cat": "practice",   "aliases": [r"\betl\b", r"\belt\b"]},
- "datawarehouse": {"cat": "practice", "aliases": [
-                    r"\bdata warehouse\b", r"\bdwh\b",
-                    r"\bdata lakehouse\b", r"\bdata lake\b"]},
+ # ai
+ "genai":            {"cat": "ai", "aliases": [
+     r"\bgen[\s\-]?ai\b", r"\bgenerative[rn]? (?:ai|ki)\b",
+     r"\bchatgpt\b", r"\bmidjourney\b",
+     r"\b(?:ai|ki)[\s\-]tools?\b"]},
 }
 
 CATEGORY = {k: v["cat"] for k, v in SKILLS.items()}
@@ -251,8 +161,8 @@ CATEGORY = {k: v["cat"] for k, v in SKILLS.items()}
 # COMMAND ----------
 
 # MAGIC %md ## The matcher
-# MAGIC Longest alias first, then blank the matched span, so `sql` cannot
-# MAGIC re-match inside `postgresql`.
+# MAGIC Longest alias first, then blank the matched span, so a short
+# MAGIC alias cannot match again inside a longer one.
 
 # COMMAND ----------
 
@@ -262,14 +172,6 @@ PATTERNS = sorted(
 
 COMPILED = [(s, re.compile(a, re.I)) for s, a in PATTERNS]
 
-# "R" alone is far too noisy in German text (R&D, R. Mueller,
-# street names). Only accept it when the document looks like it
-# is listing technologies.
-R_CONTEXT = re.compile(
-    r"(python|sql|statist|analys|sprachen|languages|matlab|sas)",
-    re.I)
-
-
 def extract(text):
     if not text:
         return []
@@ -277,8 +179,6 @@ def extract(text):
     for skill, rx in COMPILED:
         m = rx.search(t)
         if not m:
-            continue
-        if skill == "r_lang" and not R_CONTEXT.search(text):
             continue
         found.append(skill)
         t = (t[:m.start()]
@@ -298,47 +198,27 @@ def check(name, cond):
     return cond
 
 ok = True
-ok &= check("sql not matched inside postgresql",
-            extract("We use PostgreSQL daily") == ["postgres"])
-ok &= check("java not matched inside javascript",
-            "java" not in extract("Strong JavaScript skills"))
-ok &= check("german posting parsed",
-            set(extract("Kenntnisse in Python und Erfahrung "
-                        "mit Apache Spark"))
-            == {"python", "spark"})
-ok &= check("R not matched in R&D",
-            "r_lang" not in extract("Our R&D team in Berlin"))
-ok &= check("R matched with tech context",
-            "r_lang" in extract("Sprachen: Python, R, SQL"))
-ok &= check("php+mysql from a real snippet",
-            set(extract("Kernsystem (PHP / MySQL) und einen "
-                        "modernen Node-Stack"))
-            == {"php", "mysql"})
-
-ok &= check("LoRaWAN is not fine-tuning",
-            "finetuning" not in extract("LoRaWAN Sensorik im Feld"))
-ok &= check("LoRA is fine-tuning",
-            "finetuning" in extract("LoRA fine-tuning of open models"))
-ok &= check("Claude the first name is not a vendor",
-            "openai_api" not in extract("Ansprechpartner: Claude Meier"))
-ok &= check("Claude API is a vendor",
-            "openai_api" in extract("Erfahrung mit der Claude API"))
-ok &= check("rag and llm are now separate skills",
-            set(extract("RAG pipelines on top of LLMs"))
-            == {"rag", "llm"})
-ok &= check("azure ml does not swallow the azure cloud skill",
-            extract("Azure ML") == ["azureml"])
-ok &= check("genai german spelling",
-            "genai" in extract("Erfahrung mit generativer KI ist "
-                               "ein Plus")
-            or "genai" in extract("Generative KI Projekte"))
-ok &= check("mlops stack parsed",
-            set(extract("MLflow und Kubeflow auf Kubernetes"))
-            == {"mlflow", "kubeflow", "kubernetes"})
-ok &= check("vector db recognised",
-            "vectordb" in extract("Wir nutzen pgvector fuer Suche"))
-ok &= check("transformers library goes to huggingface not deep learning",
-            "huggingface" in extract("Hugging Face transformers library"))
+ok &= check("brand skills, English",
+            set(extract("Own our brand strategy and brand awareness"))
+            == {"brand_strategy", "brand_awareness"})
+ok &= check("brand skills, German with umlaut",
+            extract("Erfahrung in der Markenführung")
+            == ["brand_management"])
+ok &= check("Brandschutz is not a brand skill",
+            extract("Brandschutz und Brandmeldeanlagen") == [])
+ok &= check("seo and sea are separate skills",
+            set(extract("Erfahrung mit SEO/SEA")) == {"seo", "sea"})
+ok &= check("the sea is not a channel",
+            extract("Our office by the sea") == [])
+ok &= check("the verb excel is not a tool",
+            extract("You excel in a fast-paced team") == [])
+ok &= check("MS Excel is a tool",
+            extract("Sicher in MS Excel") == ["excel"])
+ok &= check("generative KI, inflected",
+            extract("Erfahrung mit generativer KI") == ["genai"])
+ok &= check("tool list parsed",
+            set(extract("HubSpot, Canva und Google Analytics"))
+            == {"hubspot", "canva", "google_analytics"})
 
 assert ok, "matcher tests failed, fix the dictionary first"
 

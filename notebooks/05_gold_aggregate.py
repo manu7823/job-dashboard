@@ -8,8 +8,8 @@
 # COMMAND ----------
 
 CAT    = "jobs"
-SILVER = f"{CAT}.silver"
-GOLD   = f"{CAT}.gold"
+SILVER = f"{CAT}.marketing_silver"
+GOLD   = f"{CAT}.marketing_gold"
 
 from pyspark.sql import functions as F
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {GOLD}")
@@ -293,7 +293,7 @@ SELECT
   current_date()                              AS snapshot_date
 FROM posting_skills s
 JOIN fam f ON s.role_family = f.role_family
-WHERE f.n_fam >= 50          -- thin families would be noise
+WHERE f.n_fam >= 20          -- thin families would be noise
 GROUP BY s.role_family, s.skill
 HAVING COUNT(DISTINCT s.posting_id) >= 3
 ORDER BY s.role_family, n_postings DESC
@@ -301,13 +301,8 @@ ORDER BY s.role_family, n_postings DESC
 
 sbr = spark.table(f"{GOLD}.skill_by_role")
 
-# Same guard as ai_breakdown: a retired family here would put a button
-# back on the site that the surrounding copy no longer explains.
-retired = {"ai (other)", "ai / ml"}
 got = {r.role_family for r in
        sbr.select("role_family").distinct().collect()}
-assert not (got & retired), \
-    f"retired families in skill_by_role: {sorted(got & retired)}"
 
 print(f"{sbr.count():,} rows across {len(got)} role families")
 print(f"families: {sorted(got)}")
@@ -316,32 +311,26 @@ display(sbr)
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ## 7b. The AI split
-# MAGIC One table that answers "how much of this is really AI". The site
-# MAGIC reads this to render the AI section, and the `pct_of_ai` column is
-# MAGIC the one to quote, not the raw count.
-# MAGIC
-# MAGIC Six families only. Titles that say "AI" and name no role are
-# MAGIC dropped in 03 and never reach `postings`, so `pct_of_ai` is a share
-# MAGIC of *described* AI jobs, not of everything that mentions AI. The
-# MAGIC drift check on the dropped share lives in 03, where the rows
-# MAGIC still exist.
+# MAGIC ## 7b. The brand split
+# MAGIC How the brand roles divide. `pct_of_market` is a share of the
+# MAGIC postings this tracker collected, not of the whole market: the
+# MAGIC brand searches in 01 go deeper than the wider marketing ones.
 
 # COMMAND ----------
 
 spark.sql(f"""
-CREATE OR REPLACE TABLE {GOLD}.ai_breakdown AS
-WITH ai AS (
-  SELECT * FROM postings WHERE role_group = 'ai'
+CREATE OR REPLACE TABLE {GOLD}.brand_breakdown AS
+WITH brand AS (
+  SELECT * FROM postings WHERE role_group = 'brand'
 ), tot AS (
-  SELECT COUNT(*) AS n_ai FROM ai
+  SELECT COUNT(*) AS n_brand FROM brand
 ), allp AS (
   SELECT COUNT(*) AS n_all FROM postings
 )
 SELECT
   a.role_family,
   COUNT(*)                                AS n_postings,
-  ROUND(100.0 * COUNT(*) / MAX(t.n_ai), 1)   AS pct_of_ai,
+  ROUND(100.0 * COUNT(*) / MAX(t.n_brand), 1)   AS pct_of_brand,
   ROUND(100.0 * COUNT(*) / MAX(p.n_all), 1)  AS pct_of_market,
   COUNT(DISTINCT a.company)               AS employers,
   ROUND(AVG(a.age_days), 1)               AS avg_age_days,
@@ -355,63 +344,49 @@ SELECT
   ROUND(100 * AVG(CASE WHEN a.is_agency THEN 1 ELSE 0 END), 1)
                                           AS pct_agency,
   current_date()                          AS snapshot_date
-FROM ai a CROSS JOIN tot t CROSS JOIN allp p
+FROM brand a CROSS JOIN tot t CROSS JOIN allp p
 GROUP BY a.role_family
 ORDER BY n_postings DESC
 """)
 
-display(spark.table(f"{GOLD}.ai_breakdown"))
+display(spark.table(f"{GOLD}.brand_breakdown"))
 
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ### Gate: do not publish a per-family AI finding on thin cells
+# MAGIC ### Thin brand families
 # MAGIC A family with under 50 postings cannot carry a per-city or
 # MAGIC per-seniority claim. This does not stop the run, it prints the
-# MAGIC list so you know which bars on the site are decoration.
+# MAGIC list so you know which figures to treat with care.
 
 # COMMAND ----------
 
 thin = spark.sql(f"""
-SELECT role_family, n_postings FROM {GOLD}.ai_breakdown
+SELECT role_family, n_postings FROM {GOLD}.brand_breakdown
 WHERE n_postings < 50 ORDER BY n_postings
 """).collect()
 
 if thin:
-    print("thin AI families, do not slice these further:")
+    print("thin brand families, do not slice these further:")
     for r in thin:
         print(f"  {r.role_family:16} {r.n_postings:5,}")
 else:
-    print("every AI family has >= 50 postings")
-
-# Guard: nothing vague should ever reach gold. If this fires, 03 was
-# run from an older revision that still published 'ai (other)', and the
-# site would render a family it no longer has copy for.
-leaked = spark.sql(f"""
-SELECT COUNT(*) AS n FROM {GOLD}.ai_breakdown
-WHERE role_family = 'ai (other)'
-""").first().n
-assert leaked == 0, (
-    "'ai (other)' reached gold. Re-run 03_silver_clean: the family is "
-    "dropped at the scope filter and must not be published.")
+    print("every brand family has >= 50 postings")
 
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ### Which tools each AI family actually asks for
-# MAGIC The reason the skills dictionary was split four ways. If
-# MAGIC "GenAI / LLM" and "ML Engineer" ask for the same tools, the role
-# MAGIC split is cosmetic and you should say so.
+# MAGIC ### Which skills each brand family asks for
 
 # COMMAND ----------
 
 spark.sql(f"""
-CREATE OR REPLACE TABLE {GOLD}.ai_skill_by_family AS
+CREATE OR REPLACE TABLE {GOLD}.brand_skill_by_family AS
 WITH base AS (
   SELECT s.*, p.role_group
   FROM posting_skills s
   JOIN postings p USING (posting_id)
-  WHERE p.role_group = 'ai'
+  WHERE p.role_group = 'brand'
 ), fam AS (
   SELECT role_family, COUNT(DISTINCT posting_id) AS n_fam
   FROM base GROUP BY role_family
@@ -425,13 +400,13 @@ SELECT
         / MAX(f.n_fam), 1)                    AS pct_of_family,
   current_date()                              AS snapshot_date
 FROM base b JOIN fam f USING (role_family)
-WHERE f.n_fam >= 50          -- thin families would be noise
+WHERE f.n_fam >= 20          -- thin families would be noise
 GROUP BY b.role_family, b.skill
 HAVING COUNT(DISTINCT b.posting_id) >= 3
 ORDER BY b.role_family, n_postings DESC
 """)
 
-display(spark.table(f"{GOLD}.ai_skill_by_family"))
+display(spark.table(f"{GOLD}.brand_skill_by_family"))
 
 # COMMAND ----------
 
@@ -476,11 +451,11 @@ SELECT current_date(), 'role_avg_age_days', role_family,
 FROM postings WHERE role_family <> 'other' GROUP BY role_family
 UNION ALL
 
-SELECT current_date(), 'ai_family_pct', role_family, pct_of_ai
-FROM {GOLD}.ai_breakdown
+SELECT current_date(), 'brand_family_pct', role_family, pct_of_brand
+FROM {GOLD}.brand_breakdown
 UNION ALL
-SELECT current_date(), 'ai_share_of_market', 'all',
-       CAST(SUM(pct_of_market) AS DOUBLE) FROM {GOLD}.ai_breakdown
+SELECT current_date(), 'brand_share_of_market', 'all',
+       CAST(SUM(pct_of_market) AS DOUBLE) FROM {GOLD}.brand_breakdown
 """)
 
 display(spark.sql(f"""
@@ -572,27 +547,34 @@ print(f"validation passed: {n:,} postings, {q:,} quarantined, "
 
 # COMMAND ----------
 
+# The site's skill filter reads `skills` from each posting. LEFT JOIN,
+# so a posting that names no skill is still published.
 spark.sql(f"""
 CREATE OR REPLACE TABLE {GOLD}.postings_public AS
+WITH sk AS (
+  SELECT posting_id, sort_array(collect_set(skill)) AS skills
+  FROM posting_skills GROUP BY posting_id
+)
 SELECT
-  posting_id,
-  title_raw       AS title,
-  company,
-  city,
-  country,
-  role_group,
-  role_family,
-  seniority,
-  language,
-  is_agency,
-  age_days,
-  created_date,
-  redirect_url    AS url,
-  current_date()  AS snapshot_date
-FROM postings
-WHERE redirect_url IS NOT NULL
-  AND length(redirect_url) > 0
-ORDER BY created_date DESC
+  p.posting_id,
+  p.title_raw       AS title,
+  p.company,
+  p.city,
+  p.country,
+  p.role_group,
+  p.role_family,
+  p.seniority,
+  p.language,
+  p.is_agency,
+  p.age_days,
+  p.created_date,
+  p.redirect_url    AS url,
+  sk.skills,
+  current_date()    AS snapshot_date
+FROM postings p LEFT JOIN sk ON p.posting_id = sk.posting_id
+WHERE p.redirect_url IS NOT NULL
+  AND length(p.redirect_url) > 0
+ORDER BY p.created_date DESC
 """)
 
 pub = spark.table(f"{GOLD}.postings_public")
@@ -616,8 +598,11 @@ if missing:
           f"{sorted(missing)}")
 
 assert n_pub > 500, f"only {n_pub} linkable postings, refusing to ship"
-assert "ai (other)" not in fams_pub, \
-    "'ai (other)' reached the public postings table"
+
+groups = {r.role_group for r in
+          pub.select("role_group").distinct().collect()}
+assert groups <= {"brand", "marketing"}, \
+    f"unexpected role groups in the public postings: {sorted(groups)}"
 
 display(pub.groupBy("role_family").count().orderBy(F.desc("count")))
 
@@ -625,7 +610,7 @@ display(pub.groupBy("role_family").count().orderBy(F.desc("count")))
 
 # MAGIC %sql
 # MAGIC -- 1. add country to city_breakdown
-# MAGIC CREATE OR REPLACE TABLE jobs.gold.city_breakdown AS
+# MAGIC CREATE OR REPLACE TABLE jobs.marketing_gold.city_breakdown AS
 # MAGIC SELECT country, city,
 # MAGIC        COUNT(*) AS n_postings,
 # MAGIC        ROUND(AVG(age_days), 1) AS avg_age_days,
@@ -645,10 +630,10 @@ display(pub.groupBy("role_family").count().orderBy(F.desc("count")))
 # MAGIC %sql
 # MAGIC
 # MAGIC -- 2. add country and role_group to role_breakdown
-# MAGIC --    role_group is 'data' or 'ai'. It exists so a chart can roll
-# MAGIC --    the six AI families back up to one bar without anyone
-# MAGIC --    hardcoding the six names again.
-# MAGIC CREATE OR REPLACE TABLE jobs.gold.role_breakdown AS
+# MAGIC --    role_group is 'brand' or 'marketing', so a chart can roll
+# MAGIC --    the brand families back up to one bar without anyone
+# MAGIC --    hardcoding their names again.
+# MAGIC CREATE OR REPLACE TABLE jobs.marketing_gold.role_breakdown AS
 # MAGIC SELECT country, role_group, role_family, seniority,
 # MAGIC        COUNT(*) AS n_postings,
 # MAGIC        ROUND(AVG(age_days), 1) AS avg_age_days,
@@ -674,7 +659,7 @@ display(pub.groupBy("role_family").count().orderBy(F.desc("count")))
 # MAGIC %sql
 # MAGIC
 # MAGIC
-# MAGIC CREATE OR REPLACE TABLE jobs.gold.country_breakdown AS
+# MAGIC CREATE OR REPLACE TABLE jobs.marketing_gold.country_breakdown AS
 # MAGIC SELECT
 # MAGIC   country,
 # MAGIC   COUNT(*)                                    AS n_postings,
@@ -693,8 +678,8 @@ display(pub.groupBy("role_family").count().orderBy(F.desc("count")))
 # MAGIC     AS pct_with_salary,
 # MAGIC   ROUND(100*AVG(CASE WHEN is_agency THEN 1 ELSE 0 END),1)
 # MAGIC     AS pct_agency
-# MAGIC FROM jobs.silver.postings
+# MAGIC FROM jobs.marketing_silver.postings
 # MAGIC GROUP BY country
 # MAGIC ORDER BY n_postings DESC;
 # MAGIC
-# MAGIC SELECT * FROM jobs.gold.country_breakdown;
+# MAGIC SELECT * FROM jobs.marketing_gold.country_breakdown;

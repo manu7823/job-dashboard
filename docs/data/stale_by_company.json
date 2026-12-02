@@ -3,480 +3,480 @@
   "company": "Hire Resolve.com",
   "is_agency": false,
   "n_postings": 11,
-  "avg_age_days": 329.4,
-  "oldest_days": 343,
+  "avg_age_days": 330.4,
+  "oldest_days": 344,
   "pct_over_60d": 100.0
  },
  {
   "company": "Cross Border Talents",
   "is_agency": true,
   "n_postings": 13,
-  "avg_age_days": 224.5,
-  "oldest_days": 297,
+  "avg_age_days": 225.5,
+  "oldest_days": 298,
   "pct_over_60d": 100.0
  },
  {
   "company": "SELLWERK GmbH & Co. KG",
   "is_agency": false,
   "n_postings": 6,
-  "avg_age_days": 218.5,
-  "oldest_days": 243,
+  "avg_age_days": 219.5,
+  "oldest_days": 244,
   "pct_over_60d": 100.0
  },
  {
   "company": "clicks digital",
   "is_agency": false,
   "n_postings": 6,
-  "avg_age_days": 203.0,
-  "oldest_days": 203,
+  "avg_age_days": 204.0,
+  "oldest_days": 204,
   "pct_over_60d": 100.0
  },
  {
   "company": "KlickPiloten",
   "is_agency": false,
   "n_postings": 7,
-  "avg_age_days": 160.4,
-  "oldest_days": 203,
+  "avg_age_days": 161.4,
+  "oldest_days": 204,
   "pct_over_60d": 100.0
  },
  {
   "company": "Bsc Ag",
   "is_agency": false,
   "n_postings": 12,
-  "avg_age_days": 151.4,
-  "oldest_days": 181,
+  "avg_age_days": 152.4,
+  "oldest_days": 182,
   "pct_over_60d": 83.3
  },
  {
   "company": "MAILODY GmbH",
   "is_agency": false,
   "n_postings": 6,
-  "avg_age_days": 130.0,
-  "oldest_days": 137,
+  "avg_age_days": 131.0,
+  "oldest_days": 138,
   "pct_over_60d": 100.0
  },
  {
   "company": "Merz Lifecare Holding",
   "is_agency": false,
   "n_postings": 6,
-  "avg_age_days": 118.8,
-  "oldest_days": 139,
+  "avg_age_days": 119.8,
+  "oldest_days": 140,
   "pct_over_60d": 83.3
  },
  {
   "company": "FERCHAU GmbH",
   "is_agency": false,
   "n_postings": 7,
-  "avg_age_days": 104.6,
-  "oldest_days": 297,
+  "avg_age_days": 105.6,
+  "oldest_days": 298,
   "pct_over_60d": 57.1
  },
  {
   "company": "Siemens",
   "is_agency": false,
   "n_postings": 16,
-  "avg_age_days": 101.1,
-  "oldest_days": 131,
+  "avg_age_days": 102.1,
+  "oldest_days": 132,
   "pct_over_60d": 68.8
  },
  {
   "company": "FUTRUE GmbH",
   "is_agency": false,
-  "n_postings": 8,
-  "avg_age_days": 89.0,
-  "oldest_days": 89,
+  "n_postings": 5,
+  "avg_age_days": 90.0,
+  "oldest_days": 90,
   "pct_over_60d": 100.0
  },
  {
   "company": "JPMorganChase",
   "is_agency": false,
   "n_postings": 6,
-  "avg_age_days": 84.7,
-  "oldest_days": 234,
+  "avg_age_days": 85.7,
+  "oldest_days": 235,
   "pct_over_60d": 33.3
  },
  {
   "company": "WPP Media",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 83.6,
-  "oldest_days": 188,
+  "avg_age_days": 84.6,
+  "oldest_days": 189,
   "pct_over_60d": 40.0
  },
  {
   "company": "Air Apps",
   "is_agency": false,
   "n_postings": 12,
-  "avg_age_days": 81.6,
-  "oldest_days": 82,
+  "avg_age_days": 82.6,
+  "oldest_days": 83,
   "pct_over_60d": 100.0
  },
  {
   "company": "YER",
   "is_agency": false,
   "n_postings": 7,
-  "avg_age_days": 80.7,
-  "oldest_days": 124,
+  "avg_age_days": 81.7,
+  "oldest_days": 125,
   "pct_over_60d": 57.1
  },
  {
   "company": "A11",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 80.6,
-  "oldest_days": 123,
+  "avg_age_days": 81.6,
+  "oldest_days": 124,
   "pct_over_60d": 60.0
  },
  {
   "company": "Mercor",
   "is_agency": false,
   "n_postings": 28,
-  "avg_age_days": 80.3,
-  "oldest_days": 113,
+  "avg_age_days": 81.3,
+  "oldest_days": 114,
   "pct_over_60d": 78.6
  },
  {
   "company": "INNOCEAN Worldwide Europe GmbH",
   "is_agency": false,
   "n_postings": 9,
-  "avg_age_days": 75.6,
-  "oldest_days": 136,
+  "avg_age_days": 76.6,
+  "oldest_days": 137,
   "pct_over_60d": 55.6
+ },
+ {
+  "company": "KIND GmbH & Co. KG",
+  "is_agency": false,
+  "n_postings": 9,
+  "avg_age_days": 74.7,
+  "oldest_days": 208,
+  "pct_over_60d": 11.1
  },
  {
   "company": "trafficdesign GmbH",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 72.8,
-  "oldest_days": 138,
+  "avg_age_days": 73.8,
+  "oldest_days": 139,
   "pct_over_60d": 20.0
- },
- {
-  "company": "DaSi AG",
-  "is_agency": false,
-  "n_postings": 5,
-  "avg_age_days": 68.0,
-  "oldest_days": 68,
-  "pct_over_60d": 100.0
- },
- {
-  "company": "KIND GmbH & Co. KG",
-  "is_agency": false,
-  "n_postings": 10,
-  "avg_age_days": 67.9,
-  "oldest_days": 207,
-  "pct_over_60d": 10.0
  },
  {
   "company": "HAPEKO Hanseatisches Personalkontor",
   "is_agency": true,
   "n_postings": 10,
-  "avg_age_days": 67.4,
-  "oldest_days": 138,
+  "avg_age_days": 70.6,
+  "oldest_days": 139,
   "pct_over_60d": 50.0
+ },
+ {
+  "company": "DaSi AG",
+  "is_agency": false,
+  "n_postings": 5,
+  "avg_age_days": 69.0,
+  "oldest_days": 69,
+  "pct_over_60d": 100.0
  },
  {
   "company": "ZweiDigital GmbH",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 66.6,
-  "oldest_days": 137,
+  "avg_age_days": 67.6,
+  "oldest_days": 138,
   "pct_over_60d": 40.0
  },
  {
   "company": "LOOP®",
   "is_agency": false,
   "n_postings": 14,
-  "avg_age_days": 63.7,
-  "oldest_days": 173,
+  "avg_age_days": 64.7,
+  "oldest_days": 174,
   "pct_over_60d": 42.9
  },
  {
   "company": "FinMent",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 55.0,
-  "oldest_days": 169,
+  "avg_age_days": 56.0,
+  "oldest_days": 170,
   "pct_over_60d": 40.0
  },
  {
-  "company": "Dr. Ausbüttel GmbH & Co. KG",
+  "company": "Bestway Deutschland GmbH",
   "is_agency": false,
-  "n_postings": 6,
-  "avg_age_days": 46.8,
-  "oldest_days": 94,
-  "pct_over_60d": 50.0
+  "n_postings": 5,
+  "avg_age_days": 49.0,
+  "oldest_days": 61,
+  "pct_over_60d": 80.0
  },
  {
   "company": "Approach People Recruitment",
   "is_agency": true,
   "n_postings": 5,
-  "avg_age_days": 45.2,
-  "oldest_days": 90,
+  "avg_age_days": 46.2,
+  "oldest_days": 91,
   "pct_over_60d": 40.0
  },
  {
   "company": "Publicis Groupe",
   "is_agency": false,
   "n_postings": 7,
-  "avg_age_days": 44.3,
-  "oldest_days": 95,
-  "pct_over_60d": 28.6
- },
- {
-  "company": "Bestway Deutschland GmbH",
-  "is_agency": false,
-  "n_postings": 6,
-  "avg_age_days": 44.3,
-  "oldest_days": 60,
-  "pct_over_60d": 0.0
+  "avg_age_days": 45.3,
+  "oldest_days": 96,
+  "pct_over_60d": 42.9
  },
  {
   "company": "The Quality Group",
   "is_agency": false,
   "n_postings": 6,
-  "avg_age_days": 43.5,
-  "oldest_days": 180,
+  "avg_age_days": 44.5,
+  "oldest_days": 181,
   "pct_over_60d": 16.7
  },
  {
   "company": "Logitech",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 43.2,
-  "oldest_days": 59,
+  "avg_age_days": 44.2,
+  "oldest_days": 60,
   "pct_over_60d": 0.0
  },
  {
   "company": "Peak Ace AG",
   "is_agency": false,
   "n_postings": 7,
-  "avg_age_days": 41.1,
-  "oldest_days": 103,
-  "pct_over_60d": 14.3
+  "avg_age_days": 42.1,
+  "oldest_days": 104,
+  "pct_over_60d": 28.6
  },
  {
   "company": "PUMA",
   "is_agency": false,
   "n_postings": 7,
-  "avg_age_days": 37.0,
-  "oldest_days": 95,
+  "avg_age_days": 38.0,
+  "oldest_days": 96,
   "pct_over_60d": 14.3
+ },
+ {
+  "company": "Dr. Ausbüttel GmbH & Co. KG",
+  "is_agency": false,
+  "n_postings": 5,
+  "avg_age_days": 38.0,
+  "oldest_days": 63,
+  "pct_over_60d": 40.0
  },
  {
   "company": "Digital Marketing",
   "is_agency": false,
   "n_postings": 6,
-  "avg_age_days": 37.0,
-  "oldest_days": 66,
+  "avg_age_days": 38.0,
+  "oldest_days": 67,
   "pct_over_60d": 16.7
  },
  {
   "company": "Mawave Marketing GmbH",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 36.2,
-  "oldest_days": 118,
+  "avg_age_days": 37.2,
+  "oldest_days": 119,
   "pct_over_60d": 20.0
  },
  {
   "company": "EDEKA ZENTRALE Stiftung & Co. KG",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 35.2,
-  "oldest_days": 83,
+  "avg_age_days": 36.2,
+  "oldest_days": 84,
   "pct_over_60d": 20.0
- },
- {
-  "company": "Samsung",
-  "is_agency": false,
-  "n_postings": 5,
-  "avg_age_days": 34.0,
-  "oldest_days": 77,
-  "pct_over_60d": 40.0
  },
  {
   "company": "Richemont",
   "is_agency": false,
   "n_postings": 6,
-  "avg_age_days": 31.3,
-  "oldest_days": 53,
+  "avg_age_days": 32.3,
+  "oldest_days": 54,
   "pct_over_60d": 0.0
  },
  {
   "company": "cfab",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 30.6,
-  "oldest_days": 51,
+  "avg_age_days": 31.6,
+  "oldest_days": 52,
   "pct_over_60d": 0.0
- },
- {
-  "company": "J. Schmalz GmbH",
-  "is_agency": false,
-  "n_postings": 5,
-  "avg_age_days": 29.8,
-  "oldest_days": 66,
-  "pct_over_60d": 20.0
  },
  {
   "company": "Rügamer & Steiner Consulting GmbH",
   "is_agency": true,
   "n_postings": 5,
-  "avg_age_days": 28.8,
-  "oldest_days": 40,
+  "avg_age_days": 29.8,
+  "oldest_days": 41,
   "pct_over_60d": 0.0
  },
  {
   "company": "Flix",
   "is_agency": false,
   "n_postings": 12,
-  "avg_age_days": 28.8,
-  "oldest_days": 75,
+  "avg_age_days": 29.8,
+  "oldest_days": 76,
   "pct_over_60d": 8.3
  },
  {
-  "company": "Sutter Medizintechnik GmbH",
+  "company": "BV Bestseller Verlag GmbH",
+  "is_agency": false,
+  "n_postings": 6,
+  "avg_age_days": 29.3,
+  "oldest_days": 118,
+  "pct_over_60d": 16.7
+ },
+ {
+  "company": "Prematch Sports GmbH",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 25.0,
-  "oldest_days": 25,
+  "avg_age_days": 26.2,
+  "oldest_days": 46,
+  "pct_over_60d": 0.0
+ },
+ {
+  "company": "AGCO Corporation",
+  "is_agency": false,
+  "n_postings": 5,
+  "avg_age_days": 26.0,
+  "oldest_days": 26,
   "pct_over_60d": 0.0
  },
  {
   "company": "Hirschen Group GmbH",
   "is_agency": false,
   "n_postings": 6,
-  "avg_age_days": 24.7,
-  "oldest_days": 29,
+  "avg_age_days": 25.7,
+  "oldest_days": 30,
   "pct_over_60d": 0.0
  },
  {
   "company": "Barmherzige Brüder Trier gGmbH",
   "is_agency": false,
-  "n_postings": 8,
-  "avg_age_days": 24.6,
-  "oldest_days": 32,
-  "pct_over_60d": 0.0
- },
- {
-  "company": "RADAS Jobbörse & Personalvermittlung GmbH",
-  "is_agency": true,
-  "n_postings": 5,
-  "avg_age_days": 23.2,
-  "oldest_days": 28,
-  "pct_over_60d": 0.0
- },
- {
-  "company": "Sportfive Germany GmbH",
-  "is_agency": false,
   "n_postings": 5,
   "avg_age_days": 23.0,
-  "oldest_days": 36,
+  "oldest_days": 33,
   "pct_over_60d": 0.0
  },
  {
   "company": "SMG Swiss Marketplace Group",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 21.6,
-  "oldest_days": 25,
+  "avg_age_days": 22.6,
+  "oldest_days": 26,
   "pct_over_60d": 0.0
  },
  {
   "company": "Abbott AG",
   "is_agency": false,
   "n_postings": 6,
-  "avg_age_days": 20.7,
-  "oldest_days": 25,
+  "avg_age_days": 21.7,
+  "oldest_days": 26,
   "pct_over_60d": 0.0
+ },
+ {
+  "company": "PHOENIX Pharmahandel GmbH & Co KG",
+  "is_agency": false,
+  "n_postings": 7,
+  "avg_age_days": 21.7,
+  "oldest_days": 27,
+  "pct_over_60d": 0.0
+ },
+ {
+  "company": "Bauerfeind AG",
+  "is_agency": false,
+  "n_postings": 5,
+  "avg_age_days": 21.4,
+  "oldest_days": 68,
+  "pct_over_60d": 20.0
  },
  {
   "company": "Danaher Corporation",
   "is_agency": false,
   "n_postings": 10,
-  "avg_age_days": 19.5,
-  "oldest_days": 32,
+  "avg_age_days": 20.5,
+  "oldest_days": 33,
+  "pct_over_60d": 0.0
+ },
+ {
+  "company": "Haufe Group SE",
+  "is_agency": false,
+  "n_postings": 16,
+  "avg_age_days": 20.1,
+  "oldest_days": 21,
   "pct_over_60d": 0.0
  },
  {
   "company": "Invisible Brands GmbH",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 18.8,
-  "oldest_days": 19,
+  "avg_age_days": 19.8,
+  "oldest_days": 20,
   "pct_over_60d": 0.0
  },
  {
   "company": "CarOnSale",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 18.8,
-  "oldest_days": 58,
+  "avg_age_days": 19.8,
+  "oldest_days": 59,
   "pct_over_60d": 0.0
  },
  {
-  "company": "Bauerfeind AG",
-  "is_agency": false,
-  "n_postings": 6,
-  "avg_age_days": 18.7,
-  "oldest_days": 67,
-  "pct_over_60d": 16.7
+  "company": "RADAS Jobbörse & Personalvermittlung GmbH",
+  "is_agency": true,
+  "n_postings": 7,
+  "avg_age_days": 19.4,
+  "oldest_days": 29,
+  "pct_over_60d": 0.0
  },
  {
   "company": "Michael Page",
   "is_agency": true,
   "n_postings": 9,
-  "avg_age_days": 18.4,
-  "oldest_days": 29,
+  "avg_age_days": 19.4,
+  "oldest_days": 30,
   "pct_over_60d": 0.0
  },
  {
   "company": "Blume2000 Zentrale",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 18.2,
-  "oldest_days": 46,
+  "avg_age_days": 19.2,
+  "oldest_days": 47,
   "pct_over_60d": 0.0
  },
  {
-  "company": "Haufe Group SE",
+  "company": "Bionorica SE",
   "is_agency": false,
-  "n_postings": 19,
-  "avg_age_days": 18.2,
-  "oldest_days": 20,
-  "pct_over_60d": 0.0
- },
- {
-  "company": "Seibert Products GmbH",
-  "is_agency": false,
-  "n_postings": 16,
-  "avg_age_days": 16.8,
-  "oldest_days": 19,
+  "n_postings": 7,
+  "avg_age_days": 18.1,
+  "oldest_days": 34,
   "pct_over_60d": 0.0
  },
  {
   "company": "Instaffo GmbH",
   "is_agency": false,
-  "n_postings": 55,
-  "avg_age_days": 16.5,
-  "oldest_days": 49,
+  "n_postings": 57,
+  "avg_age_days": 16.1,
+  "oldest_days": 48,
   "pct_over_60d": 0.0
  },
  {
-  "company": "medion GmbH",
+  "company": "Rosental Organics GmbH",
   "is_agency": false,
   "n_postings": 5,
-  "avg_age_days": 16.0,
-  "oldest_days": 16,
+  "avg_age_days": 15.4,
+  "oldest_days": 19,
   "pct_over_60d": 0.0
  },
  {
-  "company": "PHOENIX Pharmahandel GmbH & Co KG",
+  "company": "DIS AG Germany",
   "is_agency": false,
-  "n_postings": 8,
-  "avg_age_days": 15.5,
-  "oldest_days": 26,
+  "n_postings": 13,
+  "avg_age_days": 14.3,
+  "oldest_days": 28,
   "pct_over_60d": 0.0
  }
 ]

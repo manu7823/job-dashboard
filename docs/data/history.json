@@ -1,5 +1,251 @@
 [
  {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "social_media",
+  "value": 17.6
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "performance",
+  "value": 15.2
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "seo",
+  "value": 5.9
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "google_ads",
+  "value": 5.3
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "content_marketing",
+  "value": 4.9
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "ecommerce",
+  "value": 4.5
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "crm",
+  "value": 4.2
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "influencer",
+  "value": 3.3
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "campaigns",
+  "value": 2.9
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "tiktok",
+  "value": 2.9
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "email_marketing",
+  "value": 2.6
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "instagram",
+  "value": 2.5
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "trade_marketing",
+  "value": 1.7
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "go_to_market",
+  "value": 1.5
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "sea",
+  "value": 1.5
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "marketing_automation",
+  "value": 1.5
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "brand_comms",
+  "value": 1.3
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "brand_management",
+  "value": 1.3
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "genai",
+  "value": 1.1
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "brand_strategy",
+  "value": 1.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "brand_awareness",
+  "value": 1.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "storytelling",
+  "value": 0.9
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "brand_activation",
+  "value": 0.9
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "meta_ads",
+  "value": 0.8
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "pr",
+  "value": 0.7
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "events",
+  "value": 0.6
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "brand_identity",
+  "value": 0.5
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "shopify",
+  "value": 0.4
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "hubspot",
+  "value": 0.4
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "budgeting",
+  "value": 0.4
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "cms",
+  "value": 0.4
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "consumer_insights",
+  "value": 0.4
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "salesforce",
+  "value": 0.4
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "market_research",
+  "value": 0.3
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "google_analytics",
+  "value": 0.3
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "brand_positioning",
+  "value": 0.2
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "mailchimp",
+  "value": 0.2
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "retail_media",
+  "value": 0.1
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "canva",
+  "value": 0.1
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "powerpoint",
+  "value": 0.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "skill_pct",
+  "dimension": "adobe_cc",
+  "value": 0.0
+ },
+ {
   "snapshot_date": "2026-12-02T00:00:00.000",
   "metric": "skill_pct",
   "dimension": "social_media",
@@ -492,6 +738,96 @@
   "value": 0.0
  },
  {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "brand communications",
+  "value": 45.8
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "event marketing",
+  "value": 37.5
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "brand marketing",
+  "value": 44.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "marketing management",
+  "value": 45.9
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "crm / email",
+  "value": 50.6
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "social media",
+  "value": 52.9
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "product marketing",
+  "value": 46.8
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "content / seo",
+  "value": 51.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "digital marketing",
+  "value": 53.6
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "brand strategy",
+  "value": 68.8
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "communications / pr",
+  "value": 27.8
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "brand management",
+  "value": 38.2
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "employer branding",
+  "value": 25.7
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "performance marketing",
+  "value": 47.2
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_avg_age_days",
+  "dimension": "trade marketing",
+  "value": 35.8
+ },
+ {
   "snapshot_date": "2026-12-02T00:00:00.000",
   "metric": "role_avg_age_days",
   "dimension": "brand communications",
@@ -762,6 +1098,96 @@
   "value": 36.1
  },
  {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "brand communications",
+  "value": 34.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "brand marketing",
+  "value": 94.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "event marketing",
+  "value": 31.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "marketing management",
+  "value": 1036.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "crm / email",
+  "value": 142.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "social media",
+  "value": 522.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "product marketing",
+  "value": 115.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "digital marketing",
+  "value": 350.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "content / seo",
+  "value": 281.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "brand strategy",
+  "value": 14.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "brand management",
+  "value": 141.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "communications / pr",
+  "value": 106.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "employer branding",
+  "value": 106.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "performance marketing",
+  "value": 635.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "role_count",
+  "dimension": "trade marketing",
+  "value": 81.0
+ },
+ {
   "snapshot_date": "2026-12-01T00:00:00.000",
   "metric": "role_count",
   "dimension": "brand communications",
@@ -876,6 +1302,30 @@
   "value": 5.1
  },
  {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "brand_family_pct",
+  "dimension": "brand management",
+  "value": 49.8
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "brand_family_pct",
+  "dimension": "brand marketing",
+  "value": 33.2
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "brand_family_pct",
+  "dimension": "brand communications",
+  "value": 12.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "brand_family_pct",
+  "dimension": "brand strategy",
+  "value": 4.9
+ },
+ {
   "snapshot_date": "2026-12-01T00:00:00.000",
   "metric": "brand_family_pct",
   "dimension": "brand management",
@@ -906,10 +1356,22 @@
   "value": 7.9
  },
  {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "brand_share_of_market",
+  "dimension": "all",
+  "value": 7.6
+ },
+ {
   "snapshot_date": "2026-12-02T00:00:00.000",
   "metric": "live_postings",
   "dimension": "all",
   "value": 3686.0
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "live_postings",
+  "dimension": "all",
+  "value": 3688.0
  },
  {
   "snapshot_date": "2026-12-02T00:00:00.000",
@@ -922,6 +1384,18 @@
   "metric": "pct_over_60d",
   "dimension": "all",
   "value": 24.9
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "avg_age_days",
+  "dimension": "all",
+  "value": 46.8
+ },
+ {
+  "snapshot_date": "2026-12-03T00:00:00.000",
+  "metric": "pct_over_60d",
+  "dimension": "all",
+  "value": 25.1
  },
  {
   "snapshot_date": "2026-12-01T00:00:00.000",

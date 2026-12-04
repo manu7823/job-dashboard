@@ -4,1220 +4,1250 @@
   "skill": "brand_comms",
   "skill_category": "brand",
   "n_postings": 13,
-  "role_postings": 34,
-  "pct_role_postings": 38.2,
-  "avg_age_days": 65.4,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 35,
+  "pct_role_postings": 37.1,
+  "avg_age_days": 60.4,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand communications",
   "skill": "influencer",
   "skill_category": "channel",
-  "n_postings": 7,
-  "role_postings": 34,
-  "pct_role_postings": 20.6,
-  "avg_age_days": 70.9,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 6,
+  "role_postings": 35,
+  "pct_role_postings": 17.1,
+  "avg_age_days": 70.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand communications",
   "skill": "social_media",
   "skill_category": "channel",
-  "n_postings": 6,
-  "role_postings": 34,
-  "pct_role_postings": 17.6,
-  "avg_age_days": 44.2,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 5,
+  "role_postings": 35,
+  "pct_role_postings": 14.3,
+  "avg_age_days": 38.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand communications",
   "skill": "brand_management",
   "skill_category": "brand",
   "n_postings": 4,
-  "role_postings": 34,
-  "pct_role_postings": 11.8,
-  "avg_age_days": 71.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 35,
+  "pct_role_postings": 11.4,
+  "avg_age_days": 72.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand communications",
   "skill": "content_marketing",
   "skill_category": "channel",
   "n_postings": 4,
-  "role_postings": 34,
-  "pct_role_postings": 11.8,
-  "avg_age_days": 100.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 35,
+  "pct_role_postings": 11.4,
+  "avg_age_days": 101.5,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "brand_management",
   "skill_category": "brand",
   "n_postings": 16,
-  "role_postings": 141,
-  "pct_role_postings": 11.3,
-  "avg_age_days": 22.6,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 159,
+  "pct_role_postings": 10.1,
+  "avg_age_days": 23.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "brand_strategy",
   "skill_category": "brand",
-  "n_postings": 12,
-  "role_postings": 141,
-  "pct_role_postings": 8.5,
-  "avg_age_days": 54.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 14,
+  "role_postings": 159,
+  "pct_role_postings": 8.8,
+  "avg_age_days": 49.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "ecommerce",
   "skill_category": "channel",
   "n_postings": 8,
-  "role_postings": 141,
-  "pct_role_postings": 5.7,
-  "avg_age_days": 44.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 159,
+  "pct_role_postings": 5.0,
+  "avg_age_days": 45.5,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "social_media",
   "skill_category": "channel",
   "n_postings": 7,
-  "role_postings": 141,
-  "pct_role_postings": 5.0,
-  "avg_age_days": 36.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "brand management",
-  "skill": "influencer",
-  "skill_category": "channel",
-  "n_postings": 4,
-  "role_postings": 141,
-  "pct_role_postings": 2.8,
-  "avg_age_days": 47.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 159,
+  "pct_role_postings": 4.4,
+  "avg_age_days": 37.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "crm",
   "skill_category": "tool",
   "n_postings": 4,
-  "role_postings": 141,
-  "pct_role_postings": 2.8,
-  "avg_age_days": 44.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 159,
+  "pct_role_postings": 2.5,
+  "avg_age_days": 45.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "brand management",
+  "skill": "campaigns",
+  "skill_category": "strategy",
+  "n_postings": 3,
+  "role_postings": 159,
+  "pct_role_postings": 1.9,
+  "avg_age_days": 32.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "brand management",
+  "skill": "influencer",
+  "skill_category": "channel",
+  "n_postings": 3,
+  "role_postings": 159,
+  "pct_role_postings": 1.9,
+  "avg_age_days": 61.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "brand_positioning",
   "skill_category": "brand",
   "n_postings": 3,
-  "role_postings": 141,
-  "pct_role_postings": 2.1,
-  "avg_age_days": 15.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 159,
+  "pct_role_postings": 1.9,
+  "avg_age_days": 16.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "brand_activation",
   "skill_category": "brand",
   "n_postings": 3,
-  "role_postings": 141,
-  "pct_role_postings": 2.1,
-  "avg_age_days": 23.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 159,
+  "pct_role_postings": 1.9,
+  "avg_age_days": 24.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "brand_awareness",
   "skill_category": "brand",
   "n_postings": 3,
-  "role_postings": 141,
-  "pct_role_postings": 2.1,
-  "avg_age_days": 77.7,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 159,
+  "pct_role_postings": 1.9,
+  "avg_age_days": 78.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand marketing",
   "skill": "brand_activation",
   "skill_category": "brand",
-  "n_postings": 24,
-  "role_postings": 94,
-  "pct_role_postings": 25.5,
-  "avg_age_days": 65.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 22,
+  "role_postings": 91,
+  "pct_role_postings": 24.2,
+  "avg_age_days": 70.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand marketing",
   "skill": "social_media",
   "skill_category": "channel",
-  "n_postings": 4,
-  "role_postings": 94,
-  "pct_role_postings": 4.3,
-  "avg_age_days": 46.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 5,
+  "role_postings": 91,
+  "pct_role_postings": 5.5,
+  "avg_age_days": 38.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand marketing",
   "skill": "brand_awareness",
   "skill_category": "brand",
   "n_postings": 3,
-  "role_postings": 94,
-  "pct_role_postings": 3.2,
-  "avg_age_days": 45.7,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 91,
+  "pct_role_postings": 3.3,
+  "avg_age_days": 46.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand marketing",
   "skill": "brand_strategy",
   "skill_category": "brand",
   "n_postings": 3,
-  "role_postings": 94,
-  "pct_role_postings": 3.2,
-  "avg_age_days": 22.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 91,
+  "pct_role_postings": 3.3,
+  "avg_age_days": 23.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand marketing",
   "skill": "brand_comms",
   "skill_category": "brand",
   "n_postings": 3,
-  "role_postings": 94,
-  "pct_role_postings": 3.2,
-  "avg_age_days": 25.7,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 91,
+  "pct_role_postings": 3.3,
+  "avg_age_days": 26.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "brand marketing",
+  "skill": "crm",
+  "skill_category": "tool",
+  "n_postings": 3,
+  "role_postings": 91,
+  "pct_role_postings": 3.3,
+  "avg_age_days": 18.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand marketing",
   "skill": "brand_management",
   "skill_category": "brand",
   "n_postings": 3,
-  "role_postings": 94,
-  "pct_role_postings": 3.2,
-  "avg_age_days": 25.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 91,
+  "pct_role_postings": 3.3,
+  "avg_age_days": 26.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand marketing",
   "skill": "influencer",
   "skill_category": "channel",
   "n_postings": 3,
-  "role_postings": 94,
-  "pct_role_postings": 3.2,
-  "avg_age_days": 53.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 91,
+  "pct_role_postings": 3.3,
+  "avg_age_days": 54.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "communications / pr",
   "skill": "pr",
   "skill_category": "channel",
-  "n_postings": 17,
-  "role_postings": 106,
-  "pct_role_postings": 16.0,
-  "avg_age_days": 40.9,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 16,
+  "role_postings": 108,
+  "pct_role_postings": 14.8,
+  "avg_age_days": 43.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "communications / pr",
   "skill": "social_media",
   "skill_category": "channel",
-  "n_postings": 8,
-  "role_postings": 106,
-  "pct_role_postings": 7.5,
-  "avg_age_days": 30.1,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 10,
+  "role_postings": 108,
+  "pct_role_postings": 9.3,
+  "avg_age_days": 25.1,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "communications / pr",
   "skill": "content_marketing",
   "skill_category": "channel",
   "n_postings": 4,
-  "role_postings": 106,
-  "pct_role_postings": 3.8,
-  "avg_age_days": 66.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 108,
+  "pct_role_postings": 3.7,
+  "avg_age_days": 67.5,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "content / seo",
   "skill": "content_marketing",
   "skill_category": "channel",
-  "n_postings": 114,
-  "role_postings": 281,
-  "pct_role_postings": 40.6,
-  "avg_age_days": 53.4,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 109,
+  "role_postings": 269,
+  "pct_role_postings": 40.5,
+  "avg_age_days": 56.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "content / seo",
   "skill": "seo",
   "skill_category": "channel",
-  "n_postings": 95,
-  "role_postings": 281,
-  "pct_role_postings": 33.8,
-  "avg_age_days": 53.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 90,
+  "role_postings": 269,
+  "pct_role_postings": 33.5,
+  "avg_age_days": 56.1,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "content / seo",
   "skill": "social_media",
   "skill_category": "channel",
-  "n_postings": 22,
-  "role_postings": 281,
-  "pct_role_postings": 7.8,
-  "avg_age_days": 80.9,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 20,
+  "role_postings": 269,
+  "pct_role_postings": 7.4,
+  "avg_age_days": 89.5,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "content / seo",
   "skill": "genai",
   "skill_category": "ai",
-  "n_postings": 13,
-  "role_postings": 281,
-  "pct_role_postings": 4.6,
-  "avg_age_days": 31.4,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "content / seo",
-  "skill": "performance",
-  "skill_category": "channel",
-  "n_postings": 11,
-  "role_postings": 281,
-  "pct_role_postings": 3.9,
-  "avg_age_days": 120.9,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 12,
+  "role_postings": 269,
+  "pct_role_postings": 4.5,
+  "avg_age_days": 30.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "content / seo",
   "skill": "ecommerce",
   "skill_category": "channel",
+  "n_postings": 11,
+  "role_postings": 269,
+  "pct_role_postings": 4.1,
+  "avg_age_days": 59.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "content / seo",
+  "skill": "performance",
+  "skill_category": "channel",
   "n_postings": 10,
-  "role_postings": 281,
-  "pct_role_postings": 3.6,
-  "avg_age_days": 62.6,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 269,
+  "pct_role_postings": 3.7,
+  "avg_age_days": 132.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "content / seo",
   "skill": "email_marketing",
   "skill_category": "channel",
   "n_postings": 10,
-  "role_postings": 281,
-  "pct_role_postings": 3.6,
-  "avg_age_days": 94.4,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 269,
+  "pct_role_postings": 3.7,
+  "avg_age_days": 95.4,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "content / seo",
   "skill": "storytelling",
   "skill_category": "brand",
-  "n_postings": 6,
-  "role_postings": 281,
-  "pct_role_postings": 2.1,
-  "avg_age_days": 31.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 9,
+  "role_postings": 269,
+  "pct_role_postings": 3.3,
+  "avg_age_days": 60.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "content / seo",
-  "skill": "brand_identity",
-  "skill_category": "brand",
+  "skill": "tiktok",
+  "skill_category": "channel",
   "n_postings": 5,
-  "role_postings": 281,
-  "pct_role_postings": 1.8,
-  "avg_age_days": 43.2,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 269,
+  "pct_role_postings": 1.9,
+  "avg_age_days": 115.4,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "content / seo",
   "skill": "influencer",
   "skill_category": "channel",
   "n_postings": 4,
-  "role_postings": 281,
-  "pct_role_postings": 1.4,
-  "avg_age_days": 46.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 269,
+  "pct_role_postings": 1.5,
+  "avg_age_days": 47.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "content / seo",
   "skill": "cms",
   "skill_category": "tool",
   "n_postings": 4,
-  "role_postings": 281,
-  "pct_role_postings": 1.4,
-  "avg_age_days": 106.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 269,
+  "pct_role_postings": 1.5,
+  "avg_age_days": 107.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "content / seo",
+  "skill": "instagram",
+  "skill_category": "channel",
+  "n_postings": 4,
+  "role_postings": 269,
+  "pct_role_postings": 1.5,
+  "avg_age_days": 109.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "content / seo",
   "skill": "brand_comms",
   "skill_category": "brand",
   "n_postings": 3,
-  "role_postings": 281,
+  "role_postings": 269,
   "pct_role_postings": 1.1,
-  "avg_age_days": 109.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "content / seo",
-  "skill": "tiktok",
-  "skill_category": "channel",
-  "n_postings": 3,
-  "role_postings": 281,
-  "pct_role_postings": 1.1,
-  "avg_age_days": 73.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 110.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "content / seo",
   "skill": "crm",
   "skill_category": "tool",
   "n_postings": 3,
-  "role_postings": 281,
+  "role_postings": 269,
   "pct_role_postings": 1.1,
-  "avg_age_days": 87.7,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 88.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "content / seo",
+  "skill": "brand_identity",
+  "skill_category": "brand",
+  "n_postings": 3,
+  "role_postings": 269,
+  "pct_role_postings": 1.1,
+  "avg_age_days": 72.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "content / seo",
   "skill": "google_ads",
   "skill_category": "tool",
   "n_postings": 3,
-  "role_postings": 281,
+  "role_postings": 269,
   "pct_role_postings": 1.1,
-  "avg_age_days": 93.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 94.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "crm / email",
   "skill": "crm",
   "skill_category": "tool",
-  "n_postings": 96,
-  "role_postings": 142,
-  "pct_role_postings": 67.6,
-  "avg_age_days": 51.9,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 94,
+  "role_postings": 136,
+  "pct_role_postings": 69.1,
+  "avg_age_days": 51.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "crm / email",
   "skill": "marketing_automation",
   "skill_category": "tool",
-  "n_postings": 45,
-  "role_postings": 142,
-  "pct_role_postings": 31.7,
-  "avg_age_days": 39.9,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 43,
+  "role_postings": 136,
+  "pct_role_postings": 31.6,
+  "avg_age_days": 41.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "crm / email",
   "skill": "email_marketing",
   "skill_category": "channel",
-  "n_postings": 30,
-  "role_postings": 142,
-  "pct_role_postings": 21.1,
-  "avg_age_days": 85.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 28,
+  "role_postings": 136,
+  "pct_role_postings": 20.6,
+  "avg_age_days": 92.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "crm / email",
   "skill": "ecommerce",
   "skill_category": "channel",
   "n_postings": 12,
-  "role_postings": 142,
-  "pct_role_postings": 8.5,
-  "avg_age_days": 77.9,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 136,
+  "pct_role_postings": 8.8,
+  "avg_age_days": 78.9,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "crm / email",
   "skill": "consumer_insights",
   "skill_category": "strategy",
   "n_postings": 7,
-  "role_postings": 142,
-  "pct_role_postings": 4.9,
-  "avg_age_days": 6.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 136,
+  "pct_role_postings": 5.1,
+  "avg_age_days": 7.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "crm / email",
   "skill": "campaigns",
   "skill_category": "strategy",
   "n_postings": 7,
-  "role_postings": 142,
-  "pct_role_postings": 4.9,
-  "avg_age_days": 146.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 136,
+  "pct_role_postings": 5.1,
+  "avg_age_days": 147.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "crm / email",
   "skill": "mailchimp",
   "skill_category": "tool",
   "n_postings": 6,
-  "role_postings": 142,
-  "pct_role_postings": 4.2,
-  "avg_age_days": 56.7,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 136,
+  "pct_role_postings": 4.4,
+  "avg_age_days": 57.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "crm / email",
   "skill": "hubspot",
   "skill_category": "tool",
   "n_postings": 5,
-  "role_postings": 142,
-  "pct_role_postings": 3.5,
-  "avg_age_days": 53.8,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 136,
+  "pct_role_postings": 3.7,
+  "avg_age_days": 54.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "crm / email",
   "skill": "salesforce",
   "skill_category": "tool",
   "n_postings": 3,
-  "role_postings": 142,
-  "pct_role_postings": 2.1,
-  "avg_age_days": 51.7,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 136,
+  "pct_role_postings": 2.2,
+  "avg_age_days": 52.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "crm / email",
   "skill": "brand_management",
   "skill_category": "brand",
   "n_postings": 3,
-  "role_postings": 142,
-  "pct_role_postings": 2.1,
-  "avg_age_days": 6.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 136,
+  "pct_role_postings": 2.2,
+  "avg_age_days": 7.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "digital marketing",
   "skill": "seo",
   "skill_category": "channel",
-  "n_postings": 36,
-  "role_postings": 350,
-  "pct_role_postings": 10.3,
-  "avg_age_days": 65.1,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "digital marketing",
-  "skill": "ecommerce",
-  "skill_category": "channel",
-  "n_postings": 30,
-  "role_postings": 350,
-  "pct_role_postings": 8.6,
-  "avg_age_days": 34.2,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 33,
+  "role_postings": 333,
+  "pct_role_postings": 9.9,
+  "avg_age_days": 64.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "digital marketing",
   "skill": "social_media",
   "skill_category": "channel",
+  "n_postings": 30,
+  "role_postings": 333,
+  "pct_role_postings": 9.0,
+  "avg_age_days": 57.9,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "digital marketing",
+  "skill": "ecommerce",
+  "skill_category": "channel",
   "n_postings": 29,
-  "role_postings": 350,
-  "pct_role_postings": 8.3,
-  "avg_age_days": 58.9,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 333,
+  "pct_role_postings": 8.7,
+  "avg_age_days": 34.1,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "digital marketing",
   "skill": "performance",
   "skill_category": "channel",
-  "n_postings": 28,
-  "role_postings": 350,
-  "pct_role_postings": 8.0,
-  "avg_age_days": 60.6,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 26,
+  "role_postings": 333,
+  "pct_role_postings": 7.8,
+  "avg_age_days": 57.4,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "digital marketing",
   "skill": "email_marketing",
   "skill_category": "channel",
   "n_postings": 14,
-  "role_postings": 350,
-  "pct_role_postings": 4.0,
-  "avg_age_days": 26.6,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 333,
+  "pct_role_postings": 4.2,
+  "avg_age_days": 27.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "digital marketing",
+  "skill": "campaigns",
+  "skill_category": "strategy",
+  "n_postings": 11,
+  "role_postings": 333,
+  "pct_role_postings": 3.3,
+  "avg_age_days": 76.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "digital marketing",
   "skill": "google_ads",
   "skill_category": "tool",
   "n_postings": 11,
-  "role_postings": 350,
-  "pct_role_postings": 3.1,
-  "avg_age_days": 28.8,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "digital marketing",
-  "skill": "campaigns",
-  "skill_category": "strategy",
-  "n_postings": 10,
-  "role_postings": 350,
-  "pct_role_postings": 2.9,
-  "avg_age_days": 82.1,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 333,
+  "pct_role_postings": 3.3,
+  "avg_age_days": 29.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "digital marketing",
   "skill": "sea",
   "skill_category": "channel",
   "n_postings": 7,
-  "role_postings": 350,
-  "pct_role_postings": 2.0,
-  "avg_age_days": 84.9,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 333,
+  "pct_role_postings": 2.1,
+  "avg_age_days": 85.9,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "digital marketing",
   "skill": "genai",
   "skill_category": "ai",
   "n_postings": 7,
-  "role_postings": 350,
-  "pct_role_postings": 2.0,
-  "avg_age_days": 55.6,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "digital marketing",
-  "skill": "crm",
-  "skill_category": "tool",
-  "n_postings": 5,
-  "role_postings": 350,
-  "pct_role_postings": 1.4,
-  "avg_age_days": 86.6,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 333,
+  "pct_role_postings": 2.1,
+  "avg_age_days": 56.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "digital marketing",
   "skill": "content_marketing",
   "skill_category": "channel",
   "n_postings": 5,
-  "role_postings": 350,
-  "pct_role_postings": 1.4,
-  "avg_age_days": 31.2,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 333,
+  "pct_role_postings": 1.5,
+  "avg_age_days": 32.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "digital marketing",
+  "skill": "instagram",
+  "skill_category": "channel",
+  "n_postings": 5,
+  "role_postings": 333,
+  "pct_role_postings": 1.5,
+  "avg_age_days": 60.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "digital marketing",
   "skill": "tiktok",
   "skill_category": "channel",
   "n_postings": 5,
-  "role_postings": 350,
-  "pct_role_postings": 1.4,
-  "avg_age_days": 16.4,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 333,
+  "pct_role_postings": 1.5,
+  "avg_age_days": 14.4,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "digital marketing",
+  "skill": "crm",
+  "skill_category": "tool",
+  "n_postings": 4,
+  "role_postings": 333,
+  "pct_role_postings": 1.2,
+  "avg_age_days": 89.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "digital marketing",
   "skill": "brand_awareness",
   "skill_category": "brand",
   "n_postings": 4,
-  "role_postings": 350,
-  "pct_role_postings": 1.1,
-  "avg_age_days": 111.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "digital marketing",
-  "skill": "hubspot",
-  "skill_category": "tool",
-  "n_postings": 4,
-  "role_postings": 350,
-  "pct_role_postings": 1.1,
-  "avg_age_days": 56.8,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "digital marketing",
-  "skill": "cms",
-  "skill_category": "tool",
-  "n_postings": 4,
-  "role_postings": 350,
-  "pct_role_postings": 1.1,
-  "avg_age_days": 97.8,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 333,
+  "pct_role_postings": 1.2,
+  "avg_age_days": 112.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "digital marketing",
   "skill": "meta_ads",
   "skill_category": "tool",
   "n_postings": 4,
-  "role_postings": 350,
-  "pct_role_postings": 1.1,
-  "avg_age_days": 20.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 333,
+  "pct_role_postings": 1.2,
+  "avg_age_days": 21.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "digital marketing",
   "skill": "shopify",
   "skill_category": "tool",
   "n_postings": 3,
-  "role_postings": 350,
+  "role_postings": 333,
   "pct_role_postings": 0.9,
-  "avg_age_days": 5.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 6.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "digital marketing",
-  "skill": "instagram",
-  "skill_category": "channel",
+  "skill": "hubspot",
+  "skill_category": "tool",
   "n_postings": 3,
-  "role_postings": 350,
+  "role_postings": 333,
   "pct_role_postings": 0.9,
-  "avg_age_days": 100.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 50.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "digital marketing",
+  "skill": "cms",
+  "skill_category": "tool",
+  "n_postings": 3,
+  "role_postings": 333,
+  "pct_role_postings": 0.9,
+  "avg_age_days": 126.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "employer branding",
   "skill": "social_media",
   "skill_category": "channel",
-  "n_postings": 8,
-  "role_postings": 106,
-  "pct_role_postings": 7.5,
-  "avg_age_days": 35.8,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 7,
+  "role_postings": 107,
+  "pct_role_postings": 6.5,
+  "avg_age_days": 37.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "employer branding",
   "skill": "performance",
   "skill_category": "channel",
   "n_postings": 3,
-  "role_postings": 106,
+  "role_postings": 107,
   "pct_role_postings": 2.8,
-  "avg_age_days": 22.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 23.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "event marketing",
   "skill": "events",
   "skill_category": "channel",
-  "n_postings": 11,
-  "role_postings": 31,
-  "pct_role_postings": 35.5,
-  "avg_age_days": 42.1,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 12,
+  "role_postings": 33,
+  "pct_role_postings": 36.4,
+  "avg_age_days": 38.4,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "campaigns",
   "skill_category": "strategy",
-  "n_postings": 44,
-  "role_postings": 1036,
-  "pct_role_postings": 4.2,
-  "avg_age_days": 73.7,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 43,
+  "role_postings": 1068,
+  "pct_role_postings": 4.0,
+  "avg_age_days": 71.9,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "social_media",
   "skill_category": "channel",
-  "n_postings": 38,
-  "role_postings": 1036,
+  "n_postings": 39,
+  "role_postings": 1068,
   "pct_role_postings": 3.7,
-  "avg_age_days": 81.9,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 76.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "crm",
   "skill_category": "tool",
-  "n_postings": 30,
-  "role_postings": 1036,
-  "pct_role_postings": 2.9,
-  "avg_age_days": 27.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 35,
+  "role_postings": 1068,
+  "pct_role_postings": 3.3,
+  "avg_age_days": 24.1,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "marketing management",
+  "skill": "go_to_market",
+  "skill_category": "strategy",
+  "n_postings": 28,
+  "role_postings": 1068,
+  "pct_role_postings": 2.6,
+  "avg_age_days": 161.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "email_marketing",
   "skill_category": "channel",
   "n_postings": 27,
-  "role_postings": 1036,
-  "pct_role_postings": 2.6,
-  "avg_age_days": 63.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 1068,
+  "pct_role_postings": 2.5,
+  "avg_age_days": 64.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "marketing management",
+  "skill": "performance",
+  "skill_category": "channel",
+  "n_postings": 22,
+  "role_postings": 1068,
+  "pct_role_postings": 2.1,
+  "avg_age_days": 182.5,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "ecommerce",
   "skill_category": "channel",
-  "n_postings": 25,
-  "role_postings": 1036,
-  "pct_role_postings": 2.4,
-  "avg_age_days": 46.8,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "marketing management",
-  "skill": "go_to_market",
-  "skill_category": "strategy",
-  "n_postings": 25,
-  "role_postings": 1036,
-  "pct_role_postings": 2.4,
-  "avg_age_days": 167.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 22,
+  "role_postings": 1068,
+  "pct_role_postings": 2.1,
+  "avg_age_days": 43.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "brand_awareness",
   "skill_category": "brand",
   "n_postings": 21,
-  "role_postings": 1036,
+  "role_postings": 1068,
   "pct_role_postings": 2.0,
-  "avg_age_days": 113.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "marketing management",
-  "skill": "performance",
-  "skill_category": "channel",
-  "n_postings": 21,
-  "role_postings": 1036,
-  "pct_role_postings": 2.0,
-  "avg_age_days": 190.8,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 114.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "seo",
   "skill_category": "channel",
-  "n_postings": 18,
-  "role_postings": 1036,
-  "pct_role_postings": 1.7,
-  "avg_age_days": 68.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 17,
+  "role_postings": 1068,
+  "pct_role_postings": 1.6,
+  "avg_age_days": 73.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "content_marketing",
   "skill_category": "channel",
-  "n_postings": 14,
-  "role_postings": 1036,
-  "pct_role_postings": 1.4,
-  "avg_age_days": 61.6,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 13,
+  "role_postings": 1068,
+  "pct_role_postings": 1.2,
+  "avg_age_days": 67.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "brand_strategy",
   "skill_category": "brand",
   "n_postings": 13,
-  "role_postings": 1036,
-  "pct_role_postings": 1.3,
-  "avg_age_days": 33.8,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 1068,
+  "pct_role_postings": 1.2,
+  "avg_age_days": 34.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "brand_comms",
   "skill_category": "brand",
-  "n_postings": 10,
-  "role_postings": 1036,
+  "n_postings": 11,
+  "role_postings": 1068,
   "pct_role_postings": 1.0,
-  "avg_age_days": 66.6,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 58.9,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "brand_management",
   "skill_category": "brand",
   "n_postings": 10,
-  "role_postings": 1036,
-  "pct_role_postings": 1.0,
-  "avg_age_days": 70.9,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "marketing management",
-  "skill": "events",
-  "skill_category": "channel",
-  "n_postings": 8,
-  "role_postings": 1036,
-  "pct_role_postings": 0.8,
-  "avg_age_days": 63.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 1068,
+  "pct_role_postings": 0.9,
+  "avg_age_days": 71.9,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "instagram",
   "skill_category": "channel",
-  "n_postings": 8,
-  "role_postings": 1036,
+  "n_postings": 9,
+  "role_postings": 1068,
   "pct_role_postings": 0.8,
-  "avg_age_days": 60.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "marketing management",
-  "skill": "sea",
-  "skill_category": "channel",
-  "n_postings": 8,
-  "role_postings": 1036,
-  "pct_role_postings": 0.8,
-  "avg_age_days": 97.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 54.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "storytelling",
   "skill_category": "brand",
-  "n_postings": 7,
-  "role_postings": 1036,
+  "n_postings": 8,
+  "role_postings": 1068,
   "pct_role_postings": 0.7,
-  "avg_age_days": 30.6,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 27.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
-  "skill": "salesforce",
-  "skill_category": "tool",
-  "n_postings": 6,
-  "role_postings": 1036,
-  "pct_role_postings": 0.6,
-  "avg_age_days": 35.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "skill": "events",
+  "skill_category": "channel",
+  "n_postings": 7,
+  "role_postings": 1068,
+  "pct_role_postings": 0.7,
+  "avg_age_days": 70.1,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "marketing management",
+  "skill": "brand_positioning",
+  "skill_category": "brand",
+  "n_postings": 7,
+  "role_postings": 1068,
+  "pct_role_postings": 0.7,
+  "avg_age_days": 18.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "marketing management",
+  "skill": "sea",
+  "skill_category": "channel",
+  "n_postings": 7,
+  "role_postings": 1068,
+  "pct_role_postings": 0.7,
+  "avg_age_days": 111.4,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "market_research",
   "skill_category": "strategy",
   "n_postings": 6,
-  "role_postings": 1036,
+  "role_postings": 1068,
   "pct_role_postings": 0.6,
-  "avg_age_days": 45.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 46.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
-  "skill": "brand_positioning",
-  "skill_category": "brand",
+  "skill": "pr",
+  "skill_category": "channel",
   "n_postings": 5,
-  "role_postings": 1036,
+  "role_postings": 1068,
   "pct_role_postings": 0.5,
-  "avg_age_days": 22.4,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 99.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "marketing management",
+  "skill": "salesforce",
+  "skill_category": "tool",
+  "n_postings": 5,
+  "role_postings": 1068,
+  "pct_role_postings": 0.5,
+  "avg_age_days": 41.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "influencer",
   "skill_category": "channel",
   "n_postings": 5,
-  "role_postings": 1036,
+  "role_postings": 1068,
   "pct_role_postings": 0.5,
-  "avg_age_days": 63.2,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 64.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "genai",
   "skill_category": "ai",
   "n_postings": 4,
-  "role_postings": 1036,
+  "role_postings": 1068,
   "pct_role_postings": 0.4,
-  "avg_age_days": 64.8,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "marketing management",
-  "skill": "pr",
-  "skill_category": "channel",
-  "n_postings": 4,
-  "role_postings": 1036,
-  "pct_role_postings": 0.4,
-  "avg_age_days": 119.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 65.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "hubspot",
   "skill_category": "tool",
   "n_postings": 4,
-  "role_postings": 1036,
+  "role_postings": 1068,
   "pct_role_postings": 0.4,
-  "avg_age_days": 64.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 65.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "marketing_automation",
   "skill_category": "tool",
   "n_postings": 4,
-  "role_postings": 1036,
+  "role_postings": 1068,
   "pct_role_postings": 0.4,
-  "avg_age_days": 17.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 18.5,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "brand_identity",
   "skill_category": "brand",
   "n_postings": 4,
-  "role_postings": 1036,
+  "role_postings": 1068,
   "pct_role_postings": 0.4,
-  "avg_age_days": 86.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 87.5,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "marketing management",
   "skill": "shopify",
   "skill_category": "tool",
   "n_postings": 3,
-  "role_postings": 1036,
+  "role_postings": 1068,
   "pct_role_postings": 0.3,
-  "avg_age_days": 41.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "marketing management",
-  "skill": "google_analytics",
-  "skill_category": "tool",
-  "n_postings": 3,
-  "role_postings": 1036,
-  "pct_role_postings": 0.3,
-  "avg_age_days": 118.7,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 42.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "performance",
   "skill_category": "channel",
   "n_postings": 477,
-  "role_postings": 635,
-  "pct_role_postings": 75.1,
-  "avg_age_days": 46.8,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 629,
+  "pct_role_postings": 75.8,
+  "avg_age_days": 46.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "google_ads",
   "skill_category": "tool",
-  "n_postings": 180,
-  "role_postings": 635,
-  "pct_role_postings": 28.3,
-  "avg_age_days": 41.1,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 161,
+  "role_postings": 629,
+  "pct_role_postings": 25.6,
+  "avg_age_days": 45.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "social_media",
   "skill_category": "channel",
-  "n_postings": 77,
-  "role_postings": 635,
-  "pct_role_postings": 12.1,
-  "avg_age_days": 23.2,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 71,
+  "role_postings": 629,
+  "pct_role_postings": 11.3,
+  "avg_age_days": 20.4,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "ecommerce",
   "skill_category": "channel",
-  "n_postings": 62,
-  "role_postings": 635,
-  "pct_role_postings": 9.8,
-  "avg_age_days": 49.1,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 68,
+  "role_postings": 629,
+  "pct_role_postings": 10.8,
+  "avg_age_days": 43.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "seo",
   "skill_category": "channel",
-  "n_postings": 60,
-  "role_postings": 635,
-  "pct_role_postings": 9.4,
-  "avg_age_days": 37.4,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 55,
+  "role_postings": 629,
+  "pct_role_postings": 8.7,
+  "avg_age_days": 40.9,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "sea",
   "skill_category": "channel",
-  "n_postings": 39,
-  "role_postings": 635,
-  "pct_role_postings": 6.1,
-  "avg_age_days": 69.7,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 42,
+  "role_postings": 629,
+  "pct_role_postings": 6.7,
+  "avg_age_days": 63.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "tiktok",
   "skill_category": "channel",
-  "n_postings": 32,
-  "role_postings": 635,
-  "pct_role_postings": 5.0,
-  "avg_age_days": 64.6,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 33,
+  "role_postings": 629,
+  "pct_role_postings": 5.2,
+  "avg_age_days": 62.1,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "meta_ads",
   "skill_category": "tool",
-  "n_postings": 25,
-  "role_postings": 635,
-  "pct_role_postings": 3.9,
-  "avg_age_days": 59.9,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 26,
+  "role_postings": 629,
+  "pct_role_postings": 4.1,
+  "avg_age_days": 58.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "campaigns",
   "skill_category": "strategy",
-  "n_postings": 21,
-  "role_postings": 635,
-  "pct_role_postings": 3.3,
-  "avg_age_days": 36.7,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 18,
+  "role_postings": 629,
+  "pct_role_postings": 2.9,
+  "avg_age_days": 29.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "instagram",
   "skill_category": "channel",
-  "n_postings": 13,
-  "role_postings": 635,
-  "pct_role_postings": 2.0,
-  "avg_age_days": 61.1,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 17,
+  "role_postings": 629,
+  "pct_role_postings": 2.7,
+  "avg_age_days": 47.5,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "crm",
   "skill_category": "tool",
   "n_postings": 12,
-  "role_postings": 635,
+  "role_postings": 629,
   "pct_role_postings": 1.9,
-  "avg_age_days": 53.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 54.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "genai",
   "skill_category": "ai",
-  "n_postings": 11,
-  "role_postings": 635,
-  "pct_role_postings": 1.7,
-  "avg_age_days": 37.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 10,
+  "role_postings": 629,
+  "pct_role_postings": 1.6,
+  "avg_age_days": 42.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "budgeting",
   "skill_category": "strategy",
   "n_postings": 7,
-  "role_postings": 635,
+  "role_postings": 629,
   "pct_role_postings": 1.1,
-  "avg_age_days": 57.1,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 58.1,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "shopify",
   "skill_category": "tool",
-  "n_postings": 7,
-  "role_postings": 635,
-  "pct_role_postings": 1.1,
-  "avg_age_days": 112.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 6,
+  "role_postings": 629,
+  "pct_role_postings": 1.0,
+  "avg_age_days": 129.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "content_marketing",
   "skill_category": "channel",
-  "n_postings": 6,
-  "role_postings": 635,
-  "pct_role_postings": 0.9,
-  "avg_age_days": 69.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "performance marketing",
-  "skill": "go_to_market",
-  "skill_category": "strategy",
-  "n_postings": 6,
-  "role_postings": 635,
-  "pct_role_postings": 0.9,
-  "avg_age_days": 123.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 5,
+  "role_postings": 629,
+  "pct_role_postings": 0.8,
+  "avg_age_days": 52.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "influencer",
   "skill_category": "channel",
   "n_postings": 5,
-  "role_postings": 635,
+  "role_postings": 629,
   "pct_role_postings": 0.8,
-  "avg_age_days": 13.2,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 14.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "google_analytics",
   "skill_category": "tool",
   "n_postings": 4,
-  "role_postings": 635,
+  "role_postings": 629,
   "pct_role_postings": 0.6,
-  "avg_age_days": 79.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 80.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
-  "skill": "brand_comms",
-  "skill_category": "brand",
+  "skill": "go_to_market",
+  "skill_category": "strategy",
   "n_postings": 4,
-  "role_postings": 635,
+  "role_postings": 629,
   "pct_role_postings": 0.6,
-  "avg_age_days": 16.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 104.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "performance marketing",
   "skill": "email_marketing",
   "skill_category": "channel",
   "n_postings": 4,
-  "role_postings": 635,
+  "role_postings": 629,
   "pct_role_postings": 0.6,
-  "avg_age_days": 44.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 45.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "performance marketing",
+  "skill": "marketing_automation",
+  "skill_category": "tool",
+  "n_postings": 3,
+  "role_postings": 629,
+  "pct_role_postings": 0.5,
+  "avg_age_days": 15.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "performance marketing",
+  "skill": "brand_comms",
+  "skill_category": "brand",
+  "n_postings": 3,
+  "role_postings": 629,
+  "pct_role_postings": 0.5,
+  "avg_age_days": 22.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "product marketing",
   "skill": "go_to_market",
   "skill_category": "strategy",
-  "n_postings": 16,
-  "role_postings": 115,
-  "pct_role_postings": 13.9,
-  "avg_age_days": 78.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 14,
+  "role_postings": 121,
+  "pct_role_postings": 11.6,
+  "avg_age_days": 86.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
   "skill": "social_media",
   "skill_category": "channel",
-  "n_postings": 447,
+  "n_postings": 451,
   "role_postings": 522,
-  "pct_role_postings": 85.6,
-  "avg_age_days": 52.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_role_postings": 86.4,
+  "avg_age_days": 51.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
   "skill": "influencer",
   "skill_category": "channel",
-  "n_postings": 93,
+  "n_postings": 85,
   "role_postings": 522,
-  "pct_role_postings": 17.8,
-  "avg_age_days": 54.9,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_role_postings": 16.3,
+  "avg_age_days": 53.9,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
   "skill": "instagram",
   "skill_category": "channel",
-  "n_postings": 64,
+  "n_postings": 68,
   "role_postings": 522,
-  "pct_role_postings": 12.3,
-  "avg_age_days": 59.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_role_postings": 13.0,
+  "avg_age_days": 60.9,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
@@ -1226,48 +1256,48 @@
   "n_postings": 63,
   "role_postings": 522,
   "pct_role_postings": 12.1,
-  "avg_age_days": 68.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 67.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
   "skill": "content_marketing",
   "skill_category": "channel",
-  "n_postings": 31,
+  "n_postings": 30,
   "role_postings": 522,
-  "pct_role_postings": 5.9,
-  "avg_age_days": 65.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_role_postings": 5.7,
+  "avg_age_days": 66.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
   "skill": "performance",
   "skill_category": "channel",
-  "n_postings": 18,
+  "n_postings": 14,
   "role_postings": 522,
-  "pct_role_postings": 3.4,
-  "avg_age_days": 58.1,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "social media",
-  "skill": "ecommerce",
-  "skill_category": "channel",
-  "n_postings": 15,
-  "role_postings": 522,
-  "pct_role_postings": 2.9,
-  "avg_age_days": 37.1,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_role_postings": 2.7,
+  "avg_age_days": 71.4,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
   "skill": "campaigns",
   "skill_category": "strategy",
-  "n_postings": 14,
+  "n_postings": 13,
   "role_postings": 522,
-  "pct_role_postings": 2.7,
-  "avg_age_days": 58.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_role_postings": 2.5,
+  "avg_age_days": 54.1,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "social media",
+  "skill": "ecommerce",
+  "skill_category": "channel",
+  "n_postings": 13,
+  "role_postings": 522,
+  "pct_role_postings": 2.5,
+  "avg_age_days": 34.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
@@ -1276,8 +1306,8 @@
   "n_postings": 11,
   "role_postings": 522,
   "pct_role_postings": 2.1,
-  "avg_age_days": 58.4,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 59.4,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
@@ -1286,8 +1316,8 @@
   "n_postings": 8,
   "role_postings": 522,
   "pct_role_postings": 1.5,
-  "avg_age_days": 29.6,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 30.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
@@ -1296,8 +1326,8 @@
   "n_postings": 6,
   "role_postings": 522,
   "pct_role_postings": 1.1,
-  "avg_age_days": 75.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 76.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
@@ -1306,8 +1336,18 @@
   "n_postings": 5,
   "role_postings": 522,
   "pct_role_postings": 1.0,
-  "avg_age_days": 30.6,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 31.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "social media",
+  "skill": "seo",
+  "skill_category": "channel",
+  "n_postings": 5,
+  "role_postings": 522,
+  "pct_role_postings": 1.0,
+  "avg_age_days": 35.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
@@ -1316,8 +1356,18 @@
   "n_postings": 5,
   "role_postings": 522,
   "pct_role_postings": 1.0,
-  "avg_age_days": 41.4,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 42.4,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "social media",
+  "skill": "brand_awareness",
+  "skill_category": "brand",
+  "n_postings": 5,
+  "role_postings": 522,
+  "pct_role_postings": 1.0,
+  "avg_age_days": 90.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
@@ -1326,8 +1376,8 @@
   "n_postings": 4,
   "role_postings": 522,
   "pct_role_postings": 0.8,
-  "avg_age_days": 77.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 78.5,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
@@ -1336,28 +1386,8 @@
   "n_postings": 4,
   "role_postings": 522,
   "pct_role_postings": 0.8,
-  "avg_age_days": 50.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "social media",
-  "skill": "seo",
-  "skill_category": "channel",
-  "n_postings": 4,
-  "role_postings": 522,
-  "pct_role_postings": 0.8,
-  "avg_age_days": 43.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "social media",
-  "skill": "brand_awareness",
-  "skill_category": "brand",
-  "n_postings": 4,
-  "role_postings": 522,
-  "pct_role_postings": 0.8,
-  "avg_age_days": 112.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 46.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
@@ -1366,8 +1396,8 @@
   "n_postings": 3,
   "role_postings": 522,
   "pct_role_postings": 0.6,
-  "avg_age_days": 5.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 6.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "social media",
@@ -1376,47 +1406,37 @@
   "n_postings": 3,
   "role_postings": 522,
   "pct_role_postings": 0.6,
-  "avg_age_days": 106.7,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "avg_age_days": 107.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "trade marketing",
   "skill": "trade_marketing",
   "skill_category": "channel",
-  "n_postings": 57,
-  "role_postings": 81,
-  "pct_role_postings": 70.4,
-  "avg_age_days": 28.6,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 61,
+  "role_postings": 83,
+  "pct_role_postings": 73.5,
+  "avg_age_days": 28.5,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "trade marketing",
+  "skill": "go_to_market",
+  "skill_category": "strategy",
+  "n_postings": 4,
+  "role_postings": 83,
+  "pct_role_postings": 4.8,
+  "avg_age_days": 34.5,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "trade marketing",
   "skill": "campaigns",
   "skill_category": "strategy",
   "n_postings": 3,
-  "role_postings": 81,
-  "pct_role_postings": 3.7,
-  "avg_age_days": 11.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "trade marketing",
-  "skill": "brand_comms",
-  "skill_category": "brand",
-  "n_postings": 3,
-  "role_postings": 81,
-  "pct_role_postings": 3.7,
-  "avg_age_days": 57.7,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "trade marketing",
-  "skill": "go_to_market",
-  "skill_category": "strategy",
-  "n_postings": 3,
-  "role_postings": 81,
-  "pct_role_postings": 3.7,
-  "avg_age_days": 40.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "role_postings": 83,
+  "pct_role_postings": 3.6,
+  "avg_age_days": 12.0,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  }
 ]

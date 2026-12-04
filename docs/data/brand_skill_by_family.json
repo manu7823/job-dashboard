@@ -4,127 +4,143 @@
   "skill": "brand_management",
   "skill_category": "brand",
   "n_postings": 16,
-  "pct_of_family": 33.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_of_family": 32.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "brand_strategy",
   "skill_category": "brand",
-  "n_postings": 12,
-  "pct_of_family": 25.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 14,
+  "pct_of_family": 28.6,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "ecommerce",
   "skill_category": "channel",
   "n_postings": 8,
-  "pct_of_family": 16.7,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_of_family": 16.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "social_media",
   "skill_category": "channel",
   "n_postings": 7,
-  "pct_of_family": 14.6,
-  "snapshot_date": "2026-12-03T00:00:00.000"
- },
- {
-  "role_family": "brand management",
-  "skill": "influencer",
-  "skill_category": "channel",
-  "n_postings": 4,
-  "pct_of_family": 8.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_of_family": 14.3,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "crm",
   "skill_category": "tool",
   "n_postings": 4,
-  "pct_of_family": 8.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_of_family": 8.2,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "brand management",
+  "skill": "campaigns",
+  "skill_category": "strategy",
+  "n_postings": 3,
+  "pct_of_family": 6.1,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "brand management",
+  "skill": "influencer",
+  "skill_category": "channel",
+  "n_postings": 3,
+  "pct_of_family": 6.1,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "brand_positioning",
   "skill_category": "brand",
   "n_postings": 3,
-  "pct_of_family": 6.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_of_family": 6.1,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "brand_activation",
   "skill_category": "brand",
   "n_postings": 3,
-  "pct_of_family": 6.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_of_family": 6.1,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand management",
   "skill": "brand_awareness",
   "skill_category": "brand",
   "n_postings": 3,
-  "pct_of_family": 6.3,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_of_family": 6.1,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand marketing",
   "skill": "brand_activation",
   "skill_category": "brand",
-  "n_postings": 24,
-  "pct_of_family": 60.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 22,
+  "pct_of_family": 56.4,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand marketing",
   "skill": "social_media",
   "skill_category": "channel",
-  "n_postings": 4,
-  "pct_of_family": 10.0,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "n_postings": 5,
+  "pct_of_family": 12.8,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand marketing",
   "skill": "brand_awareness",
   "skill_category": "brand",
   "n_postings": 3,
-  "pct_of_family": 7.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_of_family": 7.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand marketing",
   "skill": "brand_strategy",
   "skill_category": "brand",
   "n_postings": 3,
-  "pct_of_family": 7.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_of_family": 7.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand marketing",
   "skill": "brand_comms",
   "skill_category": "brand",
   "n_postings": 3,
-  "pct_of_family": 7.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_of_family": 7.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
+ },
+ {
+  "role_family": "brand marketing",
+  "skill": "crm",
+  "skill_category": "tool",
+  "n_postings": 3,
+  "pct_of_family": 7.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand marketing",
   "skill": "brand_management",
   "skill_category": "brand",
   "n_postings": 3,
-  "pct_of_family": 7.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_of_family": 7.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  },
  {
   "role_family": "brand marketing",
   "skill": "influencer",
   "skill_category": "channel",
   "n_postings": 3,
-  "pct_of_family": 7.5,
-  "snapshot_date": "2026-12-03T00:00:00.000"
+  "pct_of_family": 7.7,
+  "snapshot_date": "2026-12-04T00:00:00.000"
  }
 ]

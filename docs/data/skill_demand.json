@@ -2,321 +2,321 @@
  {
   "skill": "social_media",
   "skill_category": "channel",
-  "n_postings": 647,
-  "pct_postings": 17.5,
-  "avg_age_days": 50.2,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "n_postings": 646,
+  "pct_postings": 17.4,
+  "avg_age_days": 49.0,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "performance",
   "skill_category": "channel",
-  "n_postings": 555,
-  "pct_postings": 15.0,
+  "n_postings": 544,
+  "pct_postings": 14.7,
   "avg_age_days": 54.0,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "seo",
   "skill_category": "channel",
-  "n_postings": 204,
-  "pct_postings": 5.5,
-  "avg_age_days": 54.7,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "n_postings": 206,
+  "pct_postings": 5.6,
+  "avg_age_days": 52.2,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "google_ads",
   "skill_category": "tool",
-  "n_postings": 177,
+  "n_postings": 178,
   "pct_postings": 4.8,
-  "avg_age_days": 44.7,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 41.3,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "content_marketing",
   "skill_category": "channel",
-  "n_postings": 172,
-  "pct_postings": 4.6,
-  "avg_age_days": 59.1,
-  "snapshot_date": "2026-12-04T00:00:00.000"
- },
- {
-  "skill": "ecommerce",
-  "skill_category": "channel",
-  "n_postings": 167,
-  "pct_postings": 4.5,
-  "avg_age_days": 45.1,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "n_postings": 175,
+  "pct_postings": 4.7,
+  "avg_age_days": 57.7,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "crm",
   "skill_category": "tool",
-  "n_postings": 158,
-  "pct_postings": 4.3,
-  "avg_age_days": 46.1,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "n_postings": 169,
+  "pct_postings": 4.6,
+  "avg_age_days": 44.8,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
-  "skill": "influencer",
+  "skill": "ecommerce",
   "skill_category": "channel",
-  "n_postings": 111,
-  "pct_postings": 3.0,
-  "avg_age_days": 53.5,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "n_postings": 165,
+  "pct_postings": 4.5,
+  "avg_age_days": 45.6,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "tiktok",
   "skill_category": "channel",
-  "n_postings": 109,
+  "n_postings": 108,
   "pct_postings": 2.9,
-  "avg_age_days": 64.7,
-  "snapshot_date": "2026-12-04T00:00:00.000"
- },
- {
-  "skill": "campaigns",
-  "skill_category": "strategy",
-  "n_postings": 105,
-  "pct_postings": 2.8,
-  "avg_age_days": 67.0,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 61.5,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "instagram",
   "skill_category": "channel",
-  "n_postings": 104,
+  "n_postings": 105,
   "pct_postings": 2.8,
-  "avg_age_days": 59.6,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 56.3,
+  "snapshot_date": "2026-12-05T00:00:00.000"
+ },
+ {
+  "skill": "campaigns",
+  "skill_category": "strategy",
+  "n_postings": 101,
+  "pct_postings": 2.7,
+  "avg_age_days": 69.1,
+  "snapshot_date": "2026-12-05T00:00:00.000"
+ },
+ {
+  "skill": "influencer",
+  "skill_category": "channel",
+  "n_postings": 101,
+  "pct_postings": 2.7,
+  "avg_age_days": 55.1,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "email_marketing",
   "skill_category": "channel",
-  "n_postings": 94,
-  "pct_postings": 2.5,
-  "avg_age_days": 69.1,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "n_postings": 100,
+  "pct_postings": 2.7,
+  "avg_age_days": 65.8,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "trade_marketing",
   "skill_category": "channel",
-  "n_postings": 65,
-  "pct_postings": 1.8,
-  "avg_age_days": 28.8,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "n_postings": 69,
+  "pct_postings": 1.9,
+  "avg_age_days": 26.1,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "sea",
   "skill_category": "channel",
-  "n_postings": 58,
+  "n_postings": 61,
   "pct_postings": 1.6,
-  "avg_age_days": 72.6,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 69.5,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "go_to_market",
   "skill_category": "strategy",
-  "n_postings": 57,
-  "pct_postings": 1.5,
-  "avg_age_days": 117.6,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "n_postings": 59,
+  "pct_postings": 1.6,
+  "avg_age_days": 124.7,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "marketing_automation",
   "skill_category": "tool",
-  "n_postings": 55,
+  "n_postings": 57,
   "pct_postings": 1.5,
-  "avg_age_days": 37.5,
-  "snapshot_date": "2026-12-04T00:00:00.000"
- },
- {
-  "skill": "brand_management",
-  "skill_category": "brand",
-  "n_postings": 48,
-  "pct_postings": 1.3,
-  "avg_age_days": 39.4,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 34.6,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "brand_comms",
   "skill_category": "brand",
   "n_postings": 47,
   "pct_postings": 1.3,
-  "avg_age_days": 57.9,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 57.1,
+  "snapshot_date": "2026-12-05T00:00:00.000"
+ },
+ {
+  "skill": "brand_management",
+  "skill_category": "brand",
+  "n_postings": 46,
+  "pct_postings": 1.2,
+  "avg_age_days": 33.9,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "brand_strategy",
   "skill_category": "brand",
-  "n_postings": 39,
+  "n_postings": 41,
   "pct_postings": 1.1,
-  "avg_age_days": 39.5,
-  "snapshot_date": "2026-12-04T00:00:00.000"
- },
- {
-  "skill": "genai",
-  "skill_category": "ai",
-  "n_postings": 38,
-  "pct_postings": 1.0,
-  "avg_age_days": 48.0,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 38.6,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "storytelling",
   "skill_category": "brand",
-  "n_postings": 38,
-  "pct_postings": 1.0,
-  "avg_age_days": 51.4,
-  "snapshot_date": "2026-12-04T00:00:00.000"
- },
- {
-  "skill": "brand_awareness",
-  "skill_category": "brand",
-  "n_postings": 37,
-  "pct_postings": 1.0,
-  "avg_age_days": 99.5,
-  "snapshot_date": "2026-12-04T00:00:00.000"
- },
- {
-  "skill": "brand_activation",
-  "skill_category": "brand",
-  "n_postings": 32,
-  "pct_postings": 0.9,
-  "avg_age_days": 72.5,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "n_postings": 39,
+  "pct_postings": 1.1,
+  "avg_age_days": 45.7,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "meta_ads",
   "skill_category": "tool",
-  "n_postings": 31,
+  "n_postings": 37,
+  "pct_postings": 1.0,
+  "avg_age_days": 49.4,
+  "snapshot_date": "2026-12-05T00:00:00.000"
+ },
+ {
+  "skill": "brand_awareness",
+  "skill_category": "brand",
+  "n_postings": 36,
+  "pct_postings": 1.0,
+  "avg_age_days": 103.3,
+  "snapshot_date": "2026-12-05T00:00:00.000"
+ },
+ {
+  "skill": "genai",
+  "skill_category": "ai",
+  "n_postings": 35,
+  "pct_postings": 0.9,
+  "avg_age_days": 47.1,
+  "snapshot_date": "2026-12-05T00:00:00.000"
+ },
+ {
+  "skill": "brand_activation",
+  "skill_category": "brand",
+  "n_postings": 29,
   "pct_postings": 0.8,
-  "avg_age_days": 54.2,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 74.7,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "pr",
   "skill_category": "channel",
-  "n_postings": 25,
-  "pct_postings": 0.7,
-  "avg_age_days": 49.8,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "n_postings": 24,
+  "pct_postings": 0.6,
+  "avg_age_days": 51.5,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "events",
   "skill_category": "channel",
-  "n_postings": 22,
+  "n_postings": 23,
   "pct_postings": 0.6,
-  "avg_age_days": 58.0,
-  "snapshot_date": "2026-12-04T00:00:00.000"
- },
- {
-  "skill": "brand_identity",
-  "skill_category": "brand",
-  "n_postings": 15,
-  "pct_postings": 0.4,
-  "avg_age_days": 62.5,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 51.9,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "budgeting",
   "skill_category": "strategy",
   "n_postings": 15,
   "pct_postings": 0.4,
-  "avg_age_days": 41.3,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 41.7,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "hubspot",
   "skill_category": "tool",
   "n_postings": 14,
   "pct_postings": 0.4,
-  "avg_age_days": 54.6,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 50.5,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "shopify",
   "skill_category": "tool",
   "n_postings": 14,
   "pct_postings": 0.4,
-  "avg_age_days": 70.5,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 69.9,
+  "snapshot_date": "2026-12-05T00:00:00.000"
+ },
+ {
+  "skill": "salesforce",
+  "skill_category": "tool",
+  "n_postings": 13,
+  "pct_postings": 0.4,
+  "avg_age_days": 40.0,
+  "snapshot_date": "2026-12-05T00:00:00.000"
+ },
+ {
+  "skill": "brand_identity",
+  "skill_category": "brand",
+  "n_postings": 13,
+  "pct_postings": 0.4,
+  "avg_age_days": 72.6,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "cms",
   "skill_category": "tool",
   "n_postings": 13,
   "pct_postings": 0.4,
-  "avg_age_days": 107.5,
-  "snapshot_date": "2026-12-04T00:00:00.000"
- },
- {
-  "skill": "consumer_insights",
-  "skill_category": "strategy",
-  "n_postings": 12,
-  "pct_postings": 0.3,
-  "avg_age_days": 9.8,
-  "snapshot_date": "2026-12-04T00:00:00.000"
- },
- {
-  "skill": "salesforce",
-  "skill_category": "tool",
-  "n_postings": 12,
-  "pct_postings": 0.3,
-  "avg_age_days": 42.5,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 107.3,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "brand_positioning",
   "skill_category": "brand",
-  "n_postings": 10,
+  "n_postings": 11,
   "pct_postings": 0.3,
-  "avg_age_days": 17.8,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 17.2,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "market_research",
   "skill_category": "strategy",
   "n_postings": 10,
   "pct_postings": 0.3,
-  "avg_age_days": 84.2,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 81.9,
+  "snapshot_date": "2026-12-05T00:00:00.000"
+ },
+ {
+  "skill": "consumer_insights",
+  "skill_category": "strategy",
+  "n_postings": 8,
+  "pct_postings": 0.2,
+  "avg_age_days": 9.0,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "google_analytics",
   "skill_category": "tool",
   "n_postings": 8,
   "pct_postings": 0.2,
-  "avg_age_days": 67.6,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 68.6,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "mailchimp",
   "skill_category": "tool",
-  "n_postings": 6,
+  "n_postings": 7,
   "pct_postings": 0.2,
-  "avg_age_days": 57.7,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 50.4,
+  "snapshot_date": "2026-12-05T00:00:00.000"
+ },
+ {
+  "skill": "canva",
+  "skill_category": "tool",
+  "n_postings": 4,
+  "pct_postings": 0.1,
+  "avg_age_days": 23.0,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "retail_media",
   "skill_category": "channel",
   "n_postings": 3,
   "pct_postings": 0.1,
-  "avg_age_days": 40.7,
-  "snapshot_date": "2026-12-04T00:00:00.000"
- },
- {
-  "skill": "canva",
-  "skill_category": "tool",
-  "n_postings": 3,
-  "pct_postings": 0.1,
-  "avg_age_days": 29.3,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "avg_age_days": 41.7,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  },
  {
   "skill": "powerpoint",
   "skill_category": "tool",
-  "n_postings": 1,
-  "pct_postings": 0.0,
-  "avg_age_days": 10.0,
-  "snapshot_date": "2026-12-04T00:00:00.000"
+  "n_postings": 2,
+  "pct_postings": 0.1,
+  "avg_age_days": 41.0,
+  "snapshot_date": "2026-12-05T00:00:00.000"
  }
 ]
